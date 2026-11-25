@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" text="" resource-id="" class="android.widget.FrameLayout" content-desc="" clickable="false" enabled="true" bounds="[0,0][1080,2400]">
+    <node index="0" text="Start watching" resource-id="app:id/start" class="android.widget.Button" content-desc="" clickable="true" enabled="true" bounds="[100,2000][980,2160]" />
+    <node index="1" text="" resource-id="app:id/close" class="android.widget.ImageView" content-desc="" clickable="true" enabled="true" bounds="[1000,100][1060,160]" />
+    <node index="2" text="" resource-id="app:id/row" class="android.widget.LinearLayout" content-desc="" clickable="true" enabled="true" bounds="[0,400][1080,600]">
+      <node index="0" text="Settings" resource-id="" class="android.widget.TextView" content-desc="" clickable="false" enabled="true" bounds="[40,450][400,550]" />
+      <node index="1" text="" resource-id="app:id/chev" class="android.widget.ImageView" content-desc="" clickable="true" enabled="true" bounds="[1000,470][1040,530]" />
+    </node>
+    <node index="3" text="A very long headline that runs off the edge" resource-id="" class="android.widget.TextView" content-desc="" clickable="false" enabled="true" bounds="[40,700][1300,780]" />
+  </node>
+</hierarchy>
