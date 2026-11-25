@@ -38,6 +38,9 @@ Independent detection (synthetic or measured, no key): D1, D2, D3, D4, D6, and D
   5. The same uicheck item was counted once per viewport width.
   6. An unverified measurement candidate blocked the release gate. Now it makes the gate conditional and is listed "to verify".
   7. Merge dropped `effort` and `journey_stage` from the absorbed finding.
+  8. Adapters stored measurement refs relative to the working directory instead of the run, so they broke when the run moved. Also, `verify-evidence` accepted cwd-relative files.
+  9. In the V3 check (`examples/dogfood-run/v3-regression/`), `regress` counted every finding missing from a narrower re-test as **fixed**, including one that was never fixed. Now it is "not re-tested" unless the evidence was re-produced.
+  10. `regress` failed to match the same element across different host:port URLs.
 
 ## Protocol lesson applied
 Testers on a browser that cannot save files leave no final-state evidence, so their success stays `verified_success: null` (2 runs here). With the installed plugin this does not happen: the Playwright MCP and the Android MCP both write screenshots to disk. The workflows now say to verify success from the tester's final screenshot.
