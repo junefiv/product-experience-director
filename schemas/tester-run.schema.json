@@ -35,7 +35,7 @@
         "error_seen": {"type": ["string", "null"]},
         "knew_how_to_fix": {"type": ["boolean", "null"]},
         "backtrack": {"type": "boolean"},
-        "screenshot": {"type": "string"},
+        "screenshot": {"type": ["string", "null"], "description": "null or empty when the step had no screenshot"},
         "think_aloud": {"type": "string"},
         "emotion": {"type": "string"}
       }

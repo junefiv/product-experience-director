@@ -127,7 +127,10 @@ def cmd_adapt_uicheck(a):
 
 
 def cmd_adapt_android(a):
-    out = adapters.from_android_audit(_load(a.file), a.run_id, _run_relative(a.file))
+    res = _load(a.file)
+    if res.get("measurable") is False:
+        print(f"not measured: {res.get('reason', '')} -> record this screen in unverified_scope")
+    out = adapters.from_android_audit(res, a.run_id, _run_relative(a.file))
     _dump(out, a.out)
     print(f"{len(out)} candidate(s) -> {a.out}")
 

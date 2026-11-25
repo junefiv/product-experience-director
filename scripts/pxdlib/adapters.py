@@ -101,7 +101,8 @@ def from_uicheck(res, run_id, measurement_ref, shots=(), start_id=1):
 
 
 def from_android_audit(res, run_id, measurement_ref, start_id=1):
-    """res = output of runners/android/android_audit.py"""
+    """res = output of runners/android/android_audit.py. A screen that could not be measured
+    yields no candidates (its checks are empty); the caller records it as not verified."""
     out, n = [], start_id
     screen = res.get("screen", "android")
     checks = res.get("checks", {})
