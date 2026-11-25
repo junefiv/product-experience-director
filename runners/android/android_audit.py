@@ -42,6 +42,44 @@ def adb(*args, binary=False):
     return out if binary else out.decode("utf-8", "replace")
 
 
+PNG_SIGNATURE = bytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
+
+
+class NotIdle(RuntimeError):
+    """uiautomator could not read the screen (it never went idle: videos or animations)."""
+
+
+def clean_png(data):
+    """screencap output as a PNG. On devices with several displays (foldables) adb prints a
+    text warning before the image; anything before the PNG signature is dropped."""
+    at = data.find(PNG_SIGNATURE)
+    if at < 0:
+        raise RuntimeError("screencap returned no PNG: " + data[:200].decode("utf-8", "replace").strip())
+    return data[at:]
+
+
+def dump_succeeded(output):
+    """uiautomator prints 'UI hierchary dumped to: ...' on success and 'ERROR: could not get
+    idle state.' when the screen keeps moving; in the second case it writes no file."""
+    text = (output or "").lower()
+    return "dumped to" in text and "error" not in text
+
+
+def read_ui(path="/sdcard/pxd-audit.xml"):
+    """Fresh dump of the current screen, never a file left over from an earlier dump."""
+    serial = os.environ.get("PXD_ANDROID_SERIAL")
+    base = [adb_path()] + (["-s", serial] if serial else [])
+    subprocess.run(base + ["shell", "rm", "-f", path], capture_output=True, timeout=30)
+    r = subprocess.run(base + ["shell", "uiautomator", "dump", path], capture_output=True, timeout=60)
+    output = (r.stdout + r.stderr).decode("utf-8", "replace")
+    if not dump_succeeded(output):
+        raise NotIdle(output.strip() or "uiautomator dump failed")
+    xml_text = adb("exec-out", "cat", path)
+    if "<hierarchy" not in xml_text:
+        raise NotIdle("uiautomator wrote no hierarchy")
+    return xml_text
+
+
 def parse_bounds(s):
     m = re.match(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", s or "")
     return tuple(map(int, m.groups())) if m else None
@@ -118,12 +156,15 @@ def main():
     ap.add_argument("--width", type=int)
     ap.add_argument("--height", type=int)
     a = ap.parse_args()
+    not_idle = None
     if a.xml:
         xml_text = Path(a.xml).read_text(encoding="utf-8")
         density, width, height = a.density or 1.0, a.width or 1080, a.height or 2400
     else:
-        adb("shell", "uiautomator", "dump", "/sdcard/pxd-audit.xml")
-        xml_text = adb("exec-out", "cat", "/sdcard/pxd-audit.xml")
+        try:
+            xml_text = read_ui()
+        except NotIdle as e:
+            xml_text, not_idle = None, str(e)
         dm = adb("shell", "wm", "density")
         m = re.search(r"Override density: (\d+)", dm) or re.search(r"Physical density: (\d+)", dm)
         density = int(m.group(1)) / 160 if m else 1.0
@@ -132,13 +173,24 @@ def main():
         width, height = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
         if a.shot:
             Path(a.shot).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.shot).write_bytes(adb("exec-out", "screencap", "-p", binary=True))
-    res = audit(xml_text, density, width, height)
+            Path(a.shot).write_bytes(clean_png(adb("exec-out", "screencap", "-p", binary=True)))
+    if not_idle is not None:
+        # Say so instead of measuring: an old dump would describe a different screen.
+        res = {"density": density, "screen_px": [width, height], "measurable": False,
+               "reason": "screen never went idle (playing video or animation); uiautomator could not read it: " + not_idle,
+               "node_count": 0, "clickable_count": 0,
+               "checks": {"small_targets": [], "unlabelled_controls": [], "offscreen_text": [], "overlapping_clickables": []}}
+    else:
+        res = audit(xml_text, density, width, height)
+        res["measurable"] = True
     res["screen"] = a.screen
     if a.shot:
         res["screenshot"] = a.shot
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+    if not res["measurable"]:
+        print(f"{a.screen}: NOT MEASURED - {res['reason']}")
+        sys.exit(3)
     counts = {k: len(v) for k, v in res["checks"].items()}
     print(f"{a.screen}: {res['clickable_count']} clickables, " + ", ".join(f"{k} {v}" for k, v in counts.items()))
 

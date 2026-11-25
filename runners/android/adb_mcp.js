@@ -57,9 +57,45 @@ function getDensity() {
   return density;
 }
 
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+/** screencap output as a PNG: foldables print a multi-display warning before the image. */
+function cleanPng(data) {
+  const buf = Buffer.from(data);
+  const at = buf.indexOf(PNG_SIGNATURE);
+  if (at < 0) throw new Error('screencap returned no image: ' + buf.slice(0, 200).toString('utf8').trim());
+  return buf.subarray(at);
+}
+
+/** uiautomator says "dumped to" on success and "ERROR: could not get idle state" when the screen keeps moving. */
+function dumpSucceeded(output) {
+  const t = String(output || '').toLowerCase();
+  return t.includes('dumped to') && !t.includes('error');
+}
+
+class NotIdle extends Error {}
+
+function runDump(file) {
+  // Remove the previous dump first: a failed dump writes nothing, and the old file would
+  // otherwise be read back as if it were the current screen.
+  try { sh('rm', '-f', file); } catch {}
+  let output = '';
+  try { output = sh('uiautomator', 'dump', file); } catch (e) { output = String(e.stdout || '') + String(e.stderr || '') + (e.message || ''); }
+  if (!dumpSucceeded(output)) throw new NotIdle(output.trim());
+  const xml = adb(['exec-out', 'cat', file]);
+  if (!xml.includes('<hierarchy')) throw new NotIdle('no hierarchy written');
+  return xml;
+}
+
+const NOT_IDLE_MESSAGE = 'The screen is still moving (for example videos playing), so its text and buttons cannot be read right now. ' +
+  'Nothing is wrong with your action because of this. Take a screenshot to look at the screen instead.';
+
 function dumpNodes() {
-  sh('uiautomator', 'dump', '/sdcard/pxd-ui.xml');
-  const xml = adb(['exec-out', 'cat', '/sdcard/pxd-ui.xml']);
+  const xml = runDump('/sdcard/pxd-ui.xml');
+  return parseNodes(xml);
+}
+
+function parseNodes(xml) {
   const nodes = [];
   const re = /<node ([^>]*?)\/?>/g;
   let m;
@@ -120,7 +156,7 @@ function call(name, a) {
       return text(`opened ${a.package}`);
     }
     case 'screenshot': {
-      const png = adb(['exec-out', 'screencap', '-p'], { binary: true, timeout: 30000 });
+      const png = cleanPng(adb(['exec-out', 'screencap', '-p'], { binary: true, timeout: 30000 }));
       const dir = path.join(runDir(), 'screenshots', a.phase === 'after' ? 'after' : 'before');
       fs.mkdirSync(dir, { recursive: true });
       const file = path.join(dir, safeName(a.name, 'shot-' + Date.now()) + '.png');
@@ -130,11 +166,15 @@ function call(name, a) {
       if (a.return_image !== false) content.push({ type: 'image', data: Buffer.from(png).toString('base64'), mimeType: 'image/png' });
       return { content };
     }
-    case 'screen_text': return text(visibleList(dumpNodes()));
+    case 'screen_text': {
+      try { return text(visibleList(dumpNodes())); } catch (e) { if (e instanceof NotIdle) return { ...text(NOT_IDLE_MESSAGE), isError: true }; throw e; }
+    }
     case 'tap': sh('input', 'tap', String(Math.round(a.x)), String(Math.round(a.y))); return text(`tapped (${Math.round(a.x)},${Math.round(a.y)})`);
     case 'tap_text': {
       const q = a.text.toLowerCase();
-      const hits = dumpNodes().filter((n) => (n.text + ' ' + n.desc).toLowerCase().includes(q) && n.x2 > n.x1);
+      let nodes;
+      try { nodes = dumpNodes(); } catch (e) { if (e instanceof NotIdle) return { ...text(NOT_IDLE_MESSAGE + ' Tap by coordinates from the screenshot.'), isError: true }; throw e; }
+      const hits = nodes.filter((n) => (n.text + ' ' + n.desc).toLowerCase().includes(q) && n.x2 > n.x1);
       const n = hits[a.index || 0];
       if (!n) return { ...text(`nothing visible matches "${a.text}"`), isError: true };
       sh('input', 'tap', String(n.cx), String(n.cy));
@@ -162,7 +202,7 @@ function send(msg) { process.stdout.write(JSON.stringify(msg) + '\n'); }
 function handle(req) {
   const { id, method, params } = req;
   if (method === 'initialize') {
-    return send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'pxd-android', version: '3.0.0' } } });
+    return send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'pxd-android', version: '3.0.1' } } });
   }
   if (method && method.startsWith('notifications/')) return;
   if (method === 'ping') return send({ jsonrpc: '2.0', id, result: {} });
@@ -192,4 +232,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { TOOLS, visibleList, safeName, handle };
+module.exports = { TOOLS, visibleList, safeName, handle, cleanPng, dumpSucceeded, parseNodes };

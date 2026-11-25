@@ -143,6 +143,51 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(out[0]["proposed_after"], "Visible + Add button")
         self.assertEqual(out[0]["merged_from"], ["synthetic-user:PXD-001", "ui-quality-auditor:PXD-105"])
 
+    def test_korean_where_is_compared_not_erased(self):
+        # The old ASCII-only normaliser turned every Korean `where` into "" (never equal).
+        a = finding(finding_id="PXD-001", where="설정 화면", flags=["HESITATION"])
+        b = finding(finding_id="PXD-002", where="설정 화면", flags=["HESITATION"], source_agent="product-designer")
+        c = finding(finding_id="PXD-003", where="홈 화면", flags=["HESITATION"])
+        self.assertEqual(len(merge.merge([a, b, c])), 2)
+
+    def test_agents_disagreeing_on_category_merge_on_same_evidence(self):
+        # Real pair from a Korean audit: the same unlabelled switches, QA from evidence-qa, UI from the designer.
+        qa = finding(finding_id="PXD-105", category="QA", flags=["ACCESSIBILITY_FAILURE"], severity="critical",
+                     title="설정 스위치 8개에 이름이 없고, 글자를 눌러도 켜지지 않음", where="설정: 광고 숏폼 즉시 스킵하기 외 7개",
+                     root_cause_cluster="settings-switch-semantics", measurement_refs=["measurements/android-settings.json"],
+                     screenshot_refs=["screenshots/before/settings.png"], source_agent="evidence-qa-analyst")
+        ui = finding(finding_id="PXD-419", category="UI", flags=["ACCESSIBILITY_FAILURE"], severity="major",
+                     title="설정 스위치 8개가 라벨과 묶이지 않아 화면 낭독기에서 이름 없이 읽히고 라벨 탭이 안 됨",
+                     where="Settings / 모든 Switch 행", measurement_refs=["measurements/android-settings.json#unlabelled_controls"],
+                     screenshot_refs=["screenshots/before/settings.png"], source_agent="product-designer")
+        edge_a = finding(finding_id="PXD-108", category="UI", flags=["VISUAL_CLUTTER"], title="화면 왼쪽 가장자리에 정체 모를 둥근 테두리가 계속 보임",
+                         screenshot_refs=["screenshots/before/home.png", "screenshots/before/player.png", "screenshots/before/settings.png"])
+        edge_b = finding(finding_id="PXD-410", category="UI", flags=["VISUAL_CLUTTER"], source_agent="product-designer",
+                         title="화면 왼쪽 가장자리의 회색 반투명 세로 막대(앱 소속 여부 확인 필요)",
+                         screenshot_refs=["screenshots/before/home.png", "screenshots/before/player.png", "screenshots/before/qa-multiview.png", "screenshots/before/settings.png"])
+        out = merge.merge([qa, ui, edge_a, edge_b])
+        self.assertEqual(len(out), 2)
+        self.assertEqual(out[0]["severity"], "critical")
+        self.assertEqual(sorted(out[0]["merged_from"]), ["evidence-qa-analyst:PXD-105", "product-designer:PXD-419"])
+
+    def test_different_problems_on_the_same_screenshot_stay_apart(self):
+        # Real pair: same multi-view screenshot and flag, different problems (selection vs progress bar).
+        a = finding(finding_id="PXD-414", flags=["MENTAL_MODEL_MISMATCH"], where="Multiview / 오른쪽 아래 타일 파란 테두리",
+                    title="멀티뷰에서 선택(소리·조작 대상) 타일 의미가 얇은 파란 테두리로만 표시됨", screenshot_refs=["screenshots/before/mv.png"])
+        b = finding(finding_id="PXD-417", flags=["MENTAL_MODEL_MISMATCH"], where="Multiview / 하단 바 위 진행 바",
+                    title="멀티뷰 하단 진행 바가 어느 타일의 진행인지 알 수 없음", screenshot_refs=["screenshots/before/mv.png"])
+        self.assertEqual(len(merge.merge([a, b])), 2)
+
+    def test_explicit_different_clusters_never_merge(self):
+        a = finding(finding_id="PXD-001", title="같은 제목", root_cause_cluster="c1", measurement_refs=["m.json"])
+        b = finding(finding_id="PXD-002", title="같은 제목", root_cause_cluster="c2", measurement_refs=["m.json"])
+        self.assertEqual(len(merge.merge([a, b])), 2)
+
+    def test_tester_step_without_screenshot_is_valid(self):
+        run = {"task_id": "t1", "persona_id": "P-a", "run": 1, "claimed_success": False, "stop_reason": "stuck", "steps_taken": 1,
+               "steps": [{"n": 1, "screen": "home", "action": "tap", "screenshot": None}]}
+        self.assertEqual(validate_named(run, "tester-run"), [])
+
     def test_cluster_beats_where_and_positive_never_merges(self):
         a = finding(finding_id="PXD-001", where="/a", root_cause_cluster="value-before-signup", flags=["ONBOARDING_FRICTION"], category="CX")
         b = finding(finding_id="PXD-002", where="/b", root_cause_cluster="value-before-signup", flags=["DELAYED_VALUE"], category="CX")

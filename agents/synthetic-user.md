@@ -28,6 +28,7 @@ Never type real personal data. Use only CREDENTIALS and data given in GOAL. Do n
 - Count every action as one step. Respect `step_budget`. When you have retried the same idea `max_retries` times, or a `give_up_when` condition happens, or your patience runs out, **stop**. Giving up is a valid, valuable result. Do not push through to succeed the way an AI would.
 - When you believe the goal is done, say why you believe it (what confirmation you saw). You cannot know for sure; that is checked later by someone else.
 - Take a screenshot at the first screen, at every point of confusion or error, and at the end. Name them `<task>-r<run>-s<step>` (Android tool: `name`; web: `filename`).
+- If reading the screen fails because "the screen is still moving" (videos playing), that is a limit of the reading tool, not the product: take a screenshot and judge from the image. Never report "nothing happened" from a failed screen reading. Steps without a screenshot use `"screenshot": null`.
 
 ## Return exactly one JSON object, nothing else
 

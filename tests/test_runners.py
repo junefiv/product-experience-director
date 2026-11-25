@@ -37,6 +37,36 @@ class AndroidAuditTests(unittest.TestCase):
             self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["screen"], "Fixture")
 
 
+class AndroidCaptureTests(unittest.TestCase):
+    PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+
+    def test_multi_display_warning_is_stripped(self):
+        noisy = b"[Warning] Multiple displays were found, but no display id was specified!\n" + self.PNG
+        self.assertEqual(android_audit.clean_png(noisy), self.PNG)
+        self.assertEqual(android_audit.clean_png(self.PNG), self.PNG)
+
+    def test_no_png_is_an_error_not_a_broken_file(self):
+        with self.assertRaises(RuntimeError):
+            android_audit.clean_png(b"error: device offline")
+
+    def test_dump_failure_is_detected(self):
+        self.assertTrue(android_audit.dump_succeeded("UI hierchary dumped to: /sdcard/pxd-audit.xml"))
+        self.assertFalse(android_audit.dump_succeeded("ERROR: could not get idle state."))
+        self.assertFalse(android_audit.dump_succeeded(""))
+
+    def test_mcp_server_has_the_same_guards(self):
+        js = (
+            "const m=require(process.argv[1]);"
+            "const png=Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,1,2]);"
+            "const noisy=Buffer.concat([Buffer.from('[Warning] Multiple displays\\n'),png]);"
+            "console.log(JSON.stringify({clean:m.cleanPng(noisy).equals(png),"
+            "ok:m.dumpSucceeded('UI hierchary dumped to: /sdcard/x.xml'),idle:m.dumpSucceeded('ERROR: could not get idle state.')}));"
+        )
+        r = subprocess.run(["node", "-e", js, str(ROOT / "runners/android/adb_mcp.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), {"clean": True, "ok": True, "idle": False})
+
+
 class AdbMcpProtocolTests(unittest.TestCase):
     def test_tool_surface_is_screen_only(self):
         msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
