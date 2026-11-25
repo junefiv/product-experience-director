@@ -29,7 +29,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(market["plugins"][0]["name"], plugin["name"])
         self.assertEqual(market["plugins"][0]["source"], "./")
         self.assertIn("name", market["owner"])
-        self.assertEqual(sorted(p.name for p in (ROOT / ".claude-plugin").iterdir()), ["marketplace.json", "plugin.json"])
+        self.assertEqual(sorted(p.name for p in (ROOT / ".claude-plugin").iterdir()), ["icon.png", "marketplace.json", "plugin.json"])
 
     def test_mcp_servers(self):
         mcp = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
@@ -92,6 +92,22 @@ class SkillTests(unittest.TestCase):
         body = (ROOT / "skills/pxd/SKILL.md").read_text(encoding="utf-8")
         for a in AGENTS:
             self.assertIn(a, body)
+
+
+class DogfoodRunTests(unittest.TestCase):
+    def test_committed_dogfood_run_is_valid(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from pxdlib.schema import validate_named
+        rd = ROOT / "examples/dogfood-run/20261125-0921-audit"
+        self.assertEqual(validate_named(json.loads((rd / "manifest.json").read_text(encoding="utf-8")), "run"), [])
+        self.assertEqual(validate_named(json.loads((rd / "evaluation.json").read_text(encoding="utf-8")), "evaluation"), [])
+        for f in json.loads((rd / "findings.json").read_text(encoding="utf-8")):
+            self.assertEqual(validate_named(f, "finding"), [], f["finding_id"])
+            for ref in f.get("screenshot_refs", []) + [r.split("#")[0] for r in f.get("measurement_refs", [])]:
+                self.assertTrue((rd / ref).exists(), ref)
+        for p in (rd / "testers").glob("*.json"):
+            self.assertEqual(validate_named(json.loads(p.read_text(encoding="utf-8")), "tester-run"), [], p.name)
 
 
 class LicenseTests(unittest.TestCase):

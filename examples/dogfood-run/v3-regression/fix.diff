@@ -1,0 +1,38 @@
+--- /c/product-experience-director/examples/seeded-demo/style.css	2026-11-25 09:21:07.471882000 +0900
++++ style.css	2026-11-25 09:29:48.417203500 +0900
+@@ -8,12 +8,12 @@
+ .hero p { margin: 0 0 24px; }
+ .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; border: 0; background: #3b5bfd; color: #fff; font-size: 16px; text-decoration: none; cursor: pointer; }
+ .btn.light { background: #fff; color: #3b5bfd; }
+-.muted { color: #b9bcc6; font-size: 13px; }           /* seeded D6: low contrast */
++.muted { color: #5b6275; font-size: 13px; }           /* seeded D6: low contrast */
+ .card { background: #fff; border-radius: 12px; padding: 14px; margin: 10px 0; border: 1px solid #e6e8ef; }
+ .habit { display: flex; align-items: center; justify-content: space-between; }
+ .habit button.check { min-width: 48px; min-height: 48px; border-radius: 24px; border: 2px solid #3b5bfd; background: #fff; font-size: 20px; cursor: pointer; }
+ .habit.done button.check { background: #3b5bfd; color: #fff; }
+-.icon-btn { width: 22px; height: 22px; padding: 0; border: 0; background: none; font-size: 16px; cursor: pointer; }   /* seeded D4: tiny target */
++.icon-btn { width: 48px; height: 48px; padding: 0; border: 0; background: none; font-size: 16px; cursor: pointer; }   /* seeded D4: tiny target */
+ .menu { position: absolute; right: 12px; top: 48px; background: #fff; border: 1px solid #e6e8ef; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.08); display: none; }
+ .menu.open { display: block; }
+ .menu a { display: block; padding: 10px 16px; color: #1d2433; text-decoration: none; }
+--- /c/product-experience-director/examples/seeded-demo/app.html	2026-11-25 09:21:07.731792300 +0900
++++ app.html	2026-11-25 09:29:48.588290100 +0900
+@@ -3,7 +3,7 @@
+ <title>Today · Dailybit</title><link rel="stylesheet" href="style.css"></head>
+ <body>
+ <header style="position:relative"><span class="brand">Today</span>
+-  <button class="icon-btn" id="more">⋯</button>
++  <button class="icon-btn" id="more" aria-label="More options">⋯</button>
+   <nav class="menu" id="menu"><a href="#" id="new">New entry</a><a href="#" id="stats-link">Insights</a></nav>
+ </header>
+ <main>
+@@ -45,8 +45,8 @@
+ document.getElementById('save').onclick = function () {
+   var name = document.getElementById('name').value.trim();
+   var time = document.getElementById('time').value.trim();
++  if (!name || !/^\d{1,2}:\d{2}$/.test(time)) { toast('Add a name and a time like 21:30'); return; }
+   toast('Saved ✓');
+-  if (!name || !/^\d{1,2}:\d{2}$/.test(time)) return;
+   habits.push({ name: name, done: false }); save(); render();
+   document.getElementById('form').hidden = true;
+ };

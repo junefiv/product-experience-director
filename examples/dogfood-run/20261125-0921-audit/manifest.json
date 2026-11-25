@@ -1,0 +1,38 @@
+{
+  "run_id": "20261125-0921-audit",
+  "mode": "audit",
+  "depth": "quick",
+  "started_at": "2026-11-25T09:21:18",
+  "finished_at": "2026-11-25T09:29:07",
+  "target": "http://127.0.0.1:8765/",
+  "platform": "web",
+  "service_version": "demo-1",
+  "git_commit": "7ea2b96",
+  "device": "Chromium (Playwright 1.65) + Claude built-in browser",
+  "account_state": "fresh session, no account",
+  "agents": [
+    "director",
+    "persona-researcher (by director)",
+    "synthetic-user x5 (emulated: general-purpose subagents, Sonnet)",
+    "ui-quality-auditor (by director)",
+    "product-designer review (by director)",
+    "evidence-qa-analyst (by director)"
+  ],
+  "baseline_run_id": null,
+  "budget": {
+    "max_agents": 4,
+    "max_steps_per_run": 15,
+    "max_iterations": 1
+  },
+  "unverified_scope": [
+    "Plugin agents and plugin MCP tools were not loaded in this session: synthetic users were general-purpose subagents told to use only the built-in browser. Blind isolation was prompt-level here, not enforced by tool frontmatter.",
+    "Returning-user success (2 runs) could not be verified: testers closed their tabs and the built-in browser saves no screenshot files.",
+    "first-look (first-impression) task was planned but not run; replaced by in-app return-user runs to reach the add-habit defects.",
+    "Expert findings (product-designer review, UI confirmations) were written by the director, who had seen the seeded-defect key: not independent.",
+    "Quick depth: 1 run per persona and task; product_value, cx, resilience not scored; no dark mode or 768/1280 state captures for app states."
+  ],
+  "notes": [
+    "Test data error found: the brief phone +15550100 has 8 digits and the app requires 9-15, so every new-user sign-up with it fails (reproduced, traces/qa-signup.json).",
+    "Tool bugs found and fixed during this run: uicheck JSON crash on cp949 Windows (wrapper runners/web/uicheck.py), runs_affected counted run numbers instead of persona+run, merged titles, duplicate candidates across widths, unverified candidates blocking the gate, merge dropping effort."
+  ]
+}

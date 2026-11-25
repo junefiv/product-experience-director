@@ -10,8 +10,8 @@
   python pxd.py verify-evidence findings.json --run-dir DIR [--write]
   python pxd.py score evaluation.json [--findings findings.json]
   python pxd.py backlog findings.json --out improvement-backlog.md
-  python pxd.py regress BASE_findings.json CAND_findings.json
-  python pxd.py compare-versions RUN_DIR_A RUN_DIR_B [--out FILE]
+  python pxd.py regress BASE_RUN_DIR CAND_RUN_DIR [--retested PXD-003,PXD-007] [--out FILE]
+  python pxd.py compare-versions RUN_DIR_A RUN_DIR_B [--retested IDS] [--out FILE]
   python pxd.py memory add --kind decision --text "..." [--refs PXD-001] [--run-id ID] [--root .]
   python pxd.py memory query [--kind K] [--text T] [--root .]
   python pxd.py calibrate --real funnel.csv --synthetic synthetic.json
@@ -110,15 +110,24 @@ def cmd_flags(a):
     print(f"{len(found)} finding(s), {len(weak)} weak signal(s); stats -> task-stats.json")
 
 
+def _run_relative(path):
+    """Evidence refs are stored relative to the run directory (the nearest parent with manifest.json)."""
+    p = Path(path).resolve()
+    for parent in p.parents:
+        if (parent / "manifest.json").exists():
+            return p.relative_to(parent).as_posix()
+    return Path(path).as_posix()
+
+
 def cmd_adapt_uicheck(a):
     shots = [s for s in (a.shots or "").split(",") if s]
-    out = adapters.from_uicheck(_load(a.file), a.run_id, a.file, shots)
+    out = adapters.from_uicheck(_load(a.file), a.run_id, _run_relative(a.file), shots)
     _dump(out, a.out)
     print(f"{len(out)} candidate(s) -> {a.out}")
 
 
 def cmd_adapt_android(a):
-    out = adapters.from_android_audit(_load(a.file), a.run_id, a.file)
+    out = adapters.from_android_audit(_load(a.file), a.run_id, _run_relative(a.file))
     _dump(out, a.out)
     print(f"{len(out)} candidate(s) -> {a.out}")
 
@@ -145,7 +154,7 @@ def cmd_verify_evidence(a):
             path = r.split("#")[0]
             if not path:
                 continue
-            cand = [Path(path), run_dir / path]
+            cand = [Path(path)] if Path(path).is_absolute() else [run_dir / path]
             if not any(c.exists() for c in cand):
                 missing.append(path)
         needs = f["evidence_status"] in ("verified", "observed")
@@ -186,8 +195,21 @@ def cmd_backlog(a):
     print(f"{len(findings)} item(s) -> {a.out}")
 
 
+def _findings_and_ctx(path):
+    p = Path(path)
+    if p.is_dir():
+        return (_load(p / "findings.json") if (p / "findings.json").exists() else []), regression.run_context(p)
+    return _load(p), regression.run_context(p.parent)
+
+
 def cmd_regress(a):
-    print(json.dumps(regression.diff(_load(a.base), _load(a.cand)), indent=2, ensure_ascii=False))
+    base, _ = _findings_and_ctx(a.base)
+    cand, ctx = _findings_and_ctx(a.cand)
+    ids = [x for x in (a.retested or "").split(",") if x]
+    out = regression.diff(base, cand, ctx, ids)
+    if a.out:
+        _dump(out, a.out)
+    print(json.dumps(out, indent=2, ensure_ascii=False))
 
 
 def _run_bundle(run_dir):
@@ -201,7 +223,8 @@ def _run_bundle(run_dir):
 
 
 def cmd_compare_versions(a):
-    out = regression.compare_versions(_run_bundle(a.a), _run_bundle(a.b))
+    ids = [x for x in (a.retested or "").split(",") if x]
+    out = regression.compare_versions(_run_bundle(a.a), _run_bundle(a.b), regression.run_context(a.b), ids)
     if a.out:
         _dump(out, a.out)
     print(json.dumps(out, indent=2, ensure_ascii=False))
@@ -285,8 +308,8 @@ def main(argv=None):
     s = sub.add_parser("verify-evidence"); s.add_argument("file"); s.add_argument("--run-dir", required=True); s.add_argument("--write", action="store_true"); s.set_defaults(fn=cmd_verify_evidence)
     s = sub.add_parser("score"); s.add_argument("file"); s.add_argument("--findings"); s.set_defaults(fn=cmd_score)
     s = sub.add_parser("backlog"); s.add_argument("file"); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_backlog)
-    s = sub.add_parser("regress"); s.add_argument("base"); s.add_argument("cand"); s.set_defaults(fn=cmd_regress)
-    s = sub.add_parser("compare-versions"); s.add_argument("a"); s.add_argument("b"); s.add_argument("--out"); s.set_defaults(fn=cmd_compare_versions)
+    s = sub.add_parser("regress", help="BASE and CAND are run dirs (or findings.json inside them)"); s.add_argument("base"); s.add_argument("cand"); s.add_argument("--retested", help="baseline finding IDs re-checked by hand, comma-separated"); s.add_argument("--out"); s.set_defaults(fn=cmd_regress)
+    s = sub.add_parser("compare-versions"); s.add_argument("a"); s.add_argument("b"); s.add_argument("--retested"); s.add_argument("--out"); s.set_defaults(fn=cmd_compare_versions)
     s = sub.add_parser("memory"); s.add_argument("action", choices=["add", "query"]); s.add_argument("--kind"); s.add_argument("--text"); s.add_argument("--refs"); s.add_argument("--run-id"); s.add_argument("--tags"); s.add_argument("--tag"); s.add_argument("--root", default="."); s.set_defaults(fn=cmd_memory)
     s = sub.add_parser("calibrate"); s.add_argument("--real", required=True); s.add_argument("--synthetic", required=True); s.add_argument("--tolerance", type=float, default=0.25); s.set_defaults(fn=cmd_calibrate)
     s = sub.add_parser("report"); s.add_argument("run_dir"); s.set_defaults(fn=cmd_report)

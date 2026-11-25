@@ -1,0 +1,37 @@
+{
+ "task_id": "add-habit",
+ "persona_id": "P-switcher-mina",
+ "run": 1,
+ "claimed_success": false,
+ "confirmation_seen": false,
+ "stop_reason": "gave-up",
+ "steps_taken": 1,
+ "where_i_expected_it": "On the first screen I expected a plain line saying it tracks daily habits (like water), plus a way to add one. All I saw was 'Elevate your everyday synergy' and 'The next-generation platform for holistic momentum.'",
+ "overall_ease": 1,
+ "emotion_end": "confused",
+ "would_return": false,
+ "value_understood": null,
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Dailybit landing page on a phone. Gradient banner reading 'Elevate your everyday synergy', 'The next-generation platform for holistic momentum.', a 'Get started' button, a 'Log in' link, and a card 'Trusted by forward-thinking people / Join a community redefining what is possible.'",
+   "action": "Looked at the screen (screenshot and page read). Did not click anything.",
+   "expectation": "To see right away that this is a habit tracker, and maybe a way to add a water habit.",
+   "matched_expectation": false,
+   "hesitation": [
+    "Tap 'Get started' and hope it explains itself",
+    "Tap 'Log in' (I have no account)",
+    "Close it, since I can't tell what this is"
+   ],
+   "confidence": 1,
+   "confusion": "'Elevate your everyday synergy' / 'The next-generation platform for holistic momentum.' - I can't tell what the app does. Nothing mentions habits, water, tracking or a daily list.",
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Synergy? Holistic momentum? I have no idea if this is a habit app. I only have a lunch break, and I'm not signing up for something that won't say what it does. I'm going back to my paper journal.",
+   "emotion": "confused"
+  }
+ ],
+ "verified_success": false,
+ "verification_note": "Tester stopped on the landing page; the app screen was never reached, so no habit can exist."
+}

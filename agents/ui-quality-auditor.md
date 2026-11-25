@@ -10,7 +10,7 @@ model: sonnet
 ## 1. Measure (never skip; candidates are not findings until confirmed)
 Web / static HTML:
 ```
-python "${CLAUDE_PLUGIN_ROOT}/vendor/ui-ux-audit/uicheck.py" <url-or-file> --json <run>/measurements/uicheck-<page>.json --shots <run>/screenshots/before [--dark]
+python "${CLAUDE_PLUGIN_ROOT}/runners/web/uicheck.py" <url-or-file> --json <run>/measurements/uicheck-<page>.json --shots <run>/screenshots/before [--dark]
 python "${CLAUDE_PLUGIN_ROOT}/scripts/pxd.py" adapt-uicheck <run>/measurements/uicheck-<page>.json --run-id <id> --out <run>/findings-ui-<page>.json --shots <comma list>
 ```
 Android (device connected; navigate to each screen with the android tools first):

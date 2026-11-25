@@ -1,0 +1,326 @@
+{
+ "page": "http://127.0.0.1:8765/index.html",
+ "scheme": "light",
+ "viewports": {
+  "360": {
+   "contrast": [
+    {
+     "sel": "a.muted",
+     "ratio": 1.9,
+     "need": 4.5,
+     "px": 13,
+     "text": "Log in"
+    },
+    {
+     "sel": "p.muted",
+     "ratio": 1.9,
+     "need": 4.5,
+     "px": 13,
+     "text": "Join a community redefining what is poss"
+    },
+    {
+     "sel": "p.muted",
+     "ratio": 1.77,
+     "need": 4.5,
+     "px": 13,
+     "text": "© 2026 Dailybit"
+    }
+   ],
+   "contrast_unknown": 2,
+   "targets": [
+    {
+     "sel": "a.muted",
+     "w": 37,
+     "h": 17,
+     "hard": true
+    }
+   ],
+   "names": [],
+   "media": [],
+   "headings": [],
+   "small_text": [],
+   "widows": [
+    {
+     "sel": "h1",
+     "lines": 2,
+     "last_line": "synergy",
+     "text": "Elevate your everyday synergy"
+    }
+   ],
+   "grid_orphans": [],
+   "card_rows": [],
+   "baselines": [],
+   "control_heights": [],
+   "nested_radius": [],
+   "near_miss_edges": [],
+   "pad_asymmetry": [
+    {
+     "sel": "div.card",
+     "top": 14,
+     "bottom": 27,
+     "cause": "last child margin-bottom 13px"
+    }
+   ],
+   "ratios": [],
+   "icon_sizes": [],
+   "heading_prox": [],
+   "census": {
+    "radii": {
+     "10px": 1,
+     "12px": 1
+    },
+    "shadows": 0,
+    "shadow_values": {},
+    "font_sizes": {
+     "18px": 1,
+     "13px": 3,
+     "30px": 1,
+     "16px": 3
+    },
+    "font_families": {
+     "system-ui": 8
+    },
+    "section_padding": [
+     {
+      "sel": "header",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "section.hero",
+      "top": "40px",
+      "bottom": "40px"
+     },
+     {
+      "sel": "div.card",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "p.muted",
+      "top": "0px",
+      "bottom": "0px"
+     }
+    ]
+   },
+   "gutters": [],
+   "chip_heights": [],
+   "table_align": [],
+   "table_sticky": [],
+   "overflow": {
+    "scrollWidth": 360,
+    "viewport": 360,
+    "overflow_px": 0
+   }
+  },
+  "768": {
+   "contrast": [
+    {
+     "sel": "a.muted",
+     "ratio": 1.9,
+     "need": 4.5,
+     "px": 13,
+     "text": "Log in"
+    },
+    {
+     "sel": "p.muted",
+     "ratio": 1.9,
+     "need": 4.5,
+     "px": 13,
+     "text": "Join a community redefining what is poss"
+    },
+    {
+     "sel": "p.muted",
+     "ratio": 1.77,
+     "need": 4.5,
+     "px": 13,
+     "text": "© 2026 Dailybit"
+    }
+   ],
+   "contrast_unknown": 2,
+   "targets": [
+    {
+     "sel": "a.muted",
+     "w": 37,
+     "h": 17,
+     "hard": true
+    }
+   ],
+   "names": [],
+   "media": [],
+   "headings": [],
+   "small_text": [],
+   "widows": [],
+   "grid_orphans": [],
+   "card_rows": [],
+   "baselines": [],
+   "control_heights": [],
+   "nested_radius": [],
+   "near_miss_edges": [],
+   "pad_asymmetry": [
+    {
+     "sel": "div.card",
+     "top": 14,
+     "bottom": 27,
+     "cause": "last child margin-bottom 13px"
+    }
+   ],
+   "ratios": [],
+   "icon_sizes": [],
+   "heading_prox": [],
+   "census": {
+    "radii": {
+     "10px": 1,
+     "12px": 1
+    },
+    "shadows": 0,
+    "shadow_values": {},
+    "font_sizes": {
+     "18px": 1,
+     "13px": 3,
+     "30px": 1,
+     "16px": 3
+    },
+    "font_families": {
+     "system-ui": 8
+    },
+    "section_padding": [
+     {
+      "sel": "header",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "section.hero",
+      "top": "40px",
+      "bottom": "40px"
+     },
+     {
+      "sel": "div.card",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "p.muted",
+      "top": "0px",
+      "bottom": "0px"
+     }
+    ]
+   },
+   "gutters": [],
+   "chip_heights": [],
+   "table_align": [],
+   "table_sticky": [],
+   "overflow": {
+    "scrollWidth": 768,
+    "viewport": 768,
+    "overflow_px": 0
+   }
+  },
+  "1280": {
+   "contrast": [
+    {
+     "sel": "a.muted",
+     "ratio": 1.9,
+     "need": 4.5,
+     "px": 13,
+     "text": "Log in"
+    },
+    {
+     "sel": "p.muted",
+     "ratio": 1.9,
+     "need": 4.5,
+     "px": 13,
+     "text": "Join a community redefining what is poss"
+    },
+    {
+     "sel": "p.muted",
+     "ratio": 1.77,
+     "need": 4.5,
+     "px": 13,
+     "text": "© 2026 Dailybit"
+    }
+   ],
+   "contrast_unknown": 2,
+   "targets": [
+    {
+     "sel": "a.muted",
+     "w": 37,
+     "h": 17,
+     "hard": true
+    }
+   ],
+   "names": [],
+   "media": [],
+   "headings": [],
+   "small_text": [],
+   "widows": [],
+   "grid_orphans": [],
+   "card_rows": [],
+   "baselines": [],
+   "control_heights": [],
+   "nested_radius": [],
+   "near_miss_edges": [],
+   "pad_asymmetry": [
+    {
+     "sel": "div.card",
+     "top": 14,
+     "bottom": 27,
+     "cause": "last child margin-bottom 13px"
+    }
+   ],
+   "ratios": [],
+   "icon_sizes": [],
+   "heading_prox": [],
+   "census": {
+    "radii": {
+     "10px": 1,
+     "12px": 1
+    },
+    "shadows": 0,
+    "shadow_values": {},
+    "font_sizes": {
+     "18px": 1,
+     "13px": 3,
+     "30px": 1,
+     "16px": 3
+    },
+    "font_families": {
+     "system-ui": 8
+    },
+    "section_padding": [
+     {
+      "sel": "header",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "section.hero",
+      "top": "40px",
+      "bottom": "40px"
+     },
+     {
+      "sel": "div.card",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "p.muted",
+      "top": "0px",
+      "bottom": "0px"
+     }
+    ]
+   },
+   "gutters": [],
+   "chip_heights": [],
+   "table_align": [],
+   "table_sticky": [],
+   "overflow": {
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "overflow_px": 0
+   },
+   "focus_invisible": []
+  }
+ }
+}

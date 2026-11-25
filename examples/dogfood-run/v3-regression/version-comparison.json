@@ -1,0 +1,95 @@
+{
+  "fixed": [
+    {
+      "finding_id": "PXD-002",
+      "title": "Grey helper text fails contrast (1.77-1.9:1) on every page"
+    },
+    {
+      "finding_id": "PXD-003",
+      "title": "'Saved ✓' toast appears even when nothing is saved"
+    }
+  ],
+  "persisting": [
+    {
+      "baseline": "PXD-005",
+      "candidate": "PXD-001",
+      "title": "WCAG 2.2 SC 2.5.8 (target size minimum): 1 candidate(s) (targets)",
+      "severity_change": "critical->critical"
+    },
+    {
+      "baseline": "PXD-008",
+      "candidate": "PXD-002",
+      "title": "WCAG 2.2 SC 2.5.8 (target size minimum): 9 candidate(s) (targets)",
+      "severity_change": "major->major"
+    },
+    {
+      "baseline": "PXD-009",
+      "candidate": "PXD-003",
+      "title": "Single-word last lines: 1 candidate(s) (widows)",
+      "severity_change": "polish->polish"
+    },
+    {
+      "baseline": "PXD-010",
+      "candidate": "PXD-004",
+      "title": "Asymmetric padding: 1 candidate(s) (pad_asymmetry)",
+      "severity_change": "polish->polish"
+    }
+  ],
+  "not_retested": [
+    {
+      "finding_id": "PXD-001",
+      "title": "The only way to add a habit is an unlabelled 22 px '⋯' button"
+    },
+    {
+      "finding_id": "PXD-004",
+      "title": "Landing page never says it is a habit tracker"
+    },
+    {
+      "finding_id": "PXD-006",
+      "title": "Sign-up errors are bare codes (ERR_400, ERR_422 validation_failed)"
+    },
+    {
+      "finding_id": "PXD-007",
+      "title": "Insights table overflows the screen by 91 px at 360 px width"
+    }
+  ],
+  "new": [],
+  "regressions": [],
+  "lost_preserved_positives": [],
+  "verdict": "mixed",
+  "coverage_note": "4 baseline finding(s) were not re-tested and are not counted as fixed",
+  "baseline_run": "20261125-0921-audit",
+  "candidate_run": "20261125-0930-regression",
+  "versions": [
+    "demo-1",
+    "demo-1-fixed"
+  ],
+  "score": [
+    38.2,
+    null
+  ],
+  "score_delta": null,
+  "tasks": {
+    "add-habit-inapp": {
+      "success_rate": [
+        0.0,
+        null
+      ],
+      "median_efficiency": [
+        null,
+        null
+      ]
+    },
+    "add-habit": {
+      "success_rate": [
+        0.0,
+        null
+      ],
+      "median_efficiency": [
+        null,
+        null
+      ]
+    }
+  },
+  "comparable": true
+}

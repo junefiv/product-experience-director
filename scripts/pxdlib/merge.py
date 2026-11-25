@@ -31,8 +31,24 @@ def _key_match(a, b):
     return a["category"] == b["category"] and bool(set(a["flags"]) & set(b["flags"]))
 
 
+AUTO_TITLE = re.compile(r" on task '[^']*'$|^[A-Z][^:]*: \d+ candidate\(s\)")
+
+
+def _title_rank(f):
+    """Lower is better: human-written titles beat generated ones, then worse severity wins."""
+    return (bool(AUTO_TITLE.search(f.get("title", ""))), SEVERITY_RANK[f["severity"]])
+
+
+def _origin(f):
+    return f.get("merged_from") or [f"{f['source_agent']}:{f['finding_id']}"]
+
+
 def _combine(base, other):
     out = dict(base)
+    if _title_rank(other) < _title_rank(base):
+        for k in ("title", "where", "before", "proposed_after", "why", "root_cause"):
+            if other.get(k):
+                out[k] = other[k]
     for f in LIST_FIELDS:
         vals = list(base.get(f, []))
         for v in other.get(f, []):
@@ -43,8 +59,9 @@ def _combine(base, other):
     out["severity"] = min(base["severity"], other["severity"], key=lambda s: SEVERITY_RANK[s])
     out["evidence_status"] = min(base["evidence_status"], other["evidence_status"], key=lambda s: EVIDENCE_RANK[s])
     out["confidence"] = min(base["confidence"], other["confidence"], key=lambda s: CONF_RANK[s])
-    out["merged_from"] = base.get("merged_from", [base["finding_id"]]) + other.get("merged_from", [other["finding_id"]])
-    for f in ["root_cause", "user_impact", "before", "proposed_after", "why", "expected_outcome", "actual_outcome", "root_cause_cluster"]:
+    out["merged_from"] = list(dict.fromkeys(_origin(base) + _origin(other)))
+    for f in ["root_cause", "user_impact", "before", "proposed_after", "why", "expected_outcome", "actual_outcome",
+              "root_cause_cluster", "effort", "journey_stage", "where", "task_id", "runs_affected", "business_impact_hypothesis"]:
         if not out.get(f) and other.get(f):
             out[f] = other[f]
     if out["evidence_status"] == "verified" or len({base["source_agent"], other["source_agent"]}) > 1:
@@ -64,8 +81,7 @@ def merge(findings, run_id=None):
             clusters.append(dict(f))
     clusters.sort(key=lambda f: (f.get("kind") == "positive", SEVERITY_RANK[f["severity"]], EVIDENCE_RANK[f["evidence_status"]]))
     for i, c in enumerate(clusters, 1):
-        if "merged_from" in c or c["finding_id"].startswith("WEAK"):
-            c.setdefault("merged_from", [c["finding_id"]])
+        c.setdefault("merged_from", _origin(c))
         c["finding_id"] = f"PXD-{i:03d}"
         if run_id:
             c["run_id"] = run_id

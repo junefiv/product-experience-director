@@ -1,0 +1,132 @@
+{
+ "task_id": "add-habit-inapp",
+ "persona_id": "P-cautious-jongsu",
+ "run": 1,
+ "claimed_success": true,
+ "confirmation_seen": true,
+ "stop_reason": "done",
+ "steps_taken": 7,
+ "where_i_expected_it": null,
+ "overall_ease": 3,
+ "emotion_end": "relieved",
+ "would_return": true,
+ "value_understood": "A simple list for today where I can add things like my daily walk, set a reminder time, and tick them off instead of the fridge note.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Today screen with one item 'Read 10 pages' and a round circle; only a tiny '...' at top right; no visible add button",
+   "action": "Looked around, then tapped the '...' at top right",
+   "expectation": "Some way to add something, maybe a plus or Add button",
+   "matched_expectation": false,
+   "hesitation": [
+    "tiny dots might be a menu",
+    "nothing else on screen to tap",
+    "the circle might tick the item"
+   ],
+   "confidence": 2,
+   "confusion": "Small '...' symbol with no label",
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "I see no big button saying add. There are only three little dots up there; I will try them once since nothing else is there.",
+   "emotion": "uncertain"
+  },
+  {
+   "n": 2,
+   "screen": "Small menu with 'New entry' and 'Insights'",
+   "action": "Tapped 'New entry'",
+   "expectation": "A way to add my walking habit",
+   "matched_expectation": true,
+   "hesitation": [
+    "'New entry' is not the word 'habit' but seems the add option",
+    "'Insights' unknown"
+   ],
+   "confidence": 3,
+   "confusion": "'New entry' wording rather than add habit",
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "New entry must be how I add something. Insights I do not know, so I leave it.",
+   "emotion": "cautious"
+  },
+  {
+   "n": 3,
+   "screen": "Form with Name, Reminder time (HH:MM), Save, Cancel",
+   "action": "Tapped the Name box",
+   "expectation": "Keyboard to type",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Name is easy, I type what I want to do.",
+   "emotion": "calm"
+  },
+  {
+   "n": 4,
+   "screen": "Name box focused",
+   "action": "Typed 'Walk every day'",
+   "expectation": "Text appears",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Good, that is my walk.",
+   "emotion": "calm"
+  },
+  {
+   "n": 5,
+   "screen": "Reminder time box showing HH:MM",
+   "action": "Tapped the Reminder time box",
+   "expectation": "Know how to enter a time",
+   "matched_expectation": true,
+   "hesitation": [
+    "HH:MM is slightly unclear but I guessed hours and minutes"
+   ],
+   "confidence": 3,
+   "confusion": "HH:MM placeholder",
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "HH:MM, hours and minutes I suppose, like 09:00.",
+   "emotion": "slightly unsure"
+  },
+  {
+   "n": 6,
+   "screen": "Time box focused",
+   "action": "Typed '09:00'",
+   "expectation": "Time accepted",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 3,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Nine in the morning is a good time to walk.",
+   "emotion": "calm"
+  },
+  {
+   "n": 7,
+   "screen": "Form filled with Save and Cancel",
+   "action": "Tapped Save",
+   "expectation": "Walk shows in my list",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Now I see 'Walk every day' in my list and a message saying Saved with a tick. Good. I do not yet know how the reminder will reach me, but my walk is there.",
+   "emotion": "relieved"
+  }
+ ],
+ "verified_success": null,
+ "verification_note": "Same as above: original session not inspectable; the inputs (name + 09:00) are valid and add a habit when reproduced."
+}

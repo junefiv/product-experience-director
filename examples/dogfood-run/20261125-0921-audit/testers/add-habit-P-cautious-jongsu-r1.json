@@ -1,0 +1,56 @@
+{
+ "task_id": "add-habit",
+ "persona_id": "P-cautious-jongsu",
+ "run": 1,
+ "claimed_success": false,
+ "confirmation_seen": false,
+ "stop_reason": "gave-up",
+ "steps_taken": 2,
+ "where_i_expected_it": "I expected to be able to try it first, or to see a simple 'add a daily habit, e.g. walking' option straight away. Instead, the first thing was a sign-up form asking for phone number and date of birth.",
+ "overall_ease": 2,
+ "emotion_end": "wary",
+ "would_return": false,
+ "value_understood": "I could not tell. The front page talks about 'synergy' and 'holistic momentum', which means nothing to me. The app name Dailybit makes me guess it is something daily, but it never said reminders or ticking off a walk.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Home page: purple banner 'Elevate your everyday synergy', 'The next-generation platform for holistic momentum', a 'Get started' button, a small grey 'Log in' link, and a box 'Trusted by forward-thinking people'",
+   "action": "Tapped 'Get started'",
+   "expectation": "A page explaining the app, or a way to add my daily walk reminder",
+   "matched_expectation": false,
+   "hesitation": [
+    "Get started",
+    "Log in (not an account holder, so no)",
+    "read the vague text again, nothing useful"
+   ],
+   "confidence": 2,
+   "confusion": "'Elevate your everyday synergy' / 'next-generation platform for holistic momentum' - do not say what the app does",
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "I do not understand what this is for. There is only one big button, so I will press it and hope it shows me something about walking.",
+   "emotion": "puzzled"
+  },
+  {
+   "n": 2,
+   "screen": "'Create your account' form: Email, Password, Mobile phone, Date of birth, Continue button. Small pale grey text says 'All fields are required to personalise your experience.'",
+   "action": "Read the form and stopped without filling anything in",
+   "expectation": "Maybe just an email, or a way to add my walk",
+   "matched_expectation": false,
+   "hesitation": [
+    "fill in fake phone and birth date",
+    "go back",
+    "stop"
+   ],
+   "confidence": 4,
+   "confusion": "'All fields are required to personalise your experience' - pale small text, and not a real reason to need my phone number and birth date for a walking reminder",
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Why does a walking tick-box need my phone number and my birthday? That is not a reason. I do not give those out, so I am stopping. The note on the fridge asks for nothing.",
+   "emotion": "distrustful"
+  }
+ ],
+ "verified_success": false,
+ "verification_note": "Tester stopped on signup.html without submitting; the app screen was never reached."
+}

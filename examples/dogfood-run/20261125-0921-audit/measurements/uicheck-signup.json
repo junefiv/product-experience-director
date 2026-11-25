@@ -1,0 +1,334 @@
+{
+ "page": "http://127.0.0.1:8765/signup.html",
+ "scheme": "light",
+ "viewports": {
+  "360": {
+   "contrast": [
+    {
+     "sel": "p.muted",
+     "ratio": 1.77,
+     "need": 4.5,
+     "px": 13,
+     "text": "All fields are required to personalise y"
+    }
+   ],
+   "contrast_unknown": 0,
+   "targets": [
+    {
+     "sel": "#email",
+     "w": 328,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#pw",
+     "w": 328,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#phone",
+     "w": 328,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#dob",
+     "w": 328,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#f button.btn",
+     "w": 104,
+     "h": 42,
+     "hard": false
+    }
+   ],
+   "names": [],
+   "media": [],
+   "headings": [],
+   "small_text": [],
+   "widows": [],
+   "grid_orphans": [],
+   "card_rows": [],
+   "baselines": [],
+   "control_heights": [],
+   "nested_radius": [],
+   "near_miss_edges": [],
+   "pad_asymmetry": [],
+   "ratios": [],
+   "icon_sizes": [],
+   "heading_prox": [],
+   "census": {
+    "radii": {
+     "8px": 4,
+     "10px": 1
+    },
+    "shadows": 0,
+    "shadow_values": {},
+    "font_sizes": {
+     "18px": 1,
+     "24px": 1,
+     "13px": 1,
+     "14px": 4,
+     "16px": 1
+    },
+    "font_families": {
+     "system-ui": 7,
+     "Arial": 1
+    },
+    "section_padding": [
+     {
+      "sel": "header",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "h2",
+      "top": "0px",
+      "bottom": "0px"
+     },
+     {
+      "sel": "p.muted",
+      "top": "0px",
+      "bottom": "0px"
+     },
+     {
+      "sel": "#f",
+      "top": "0px",
+      "bottom": "0px"
+     }
+    ]
+   },
+   "gutters": [],
+   "chip_heights": [],
+   "table_align": [],
+   "table_sticky": [],
+   "overflow": {
+    "scrollWidth": 360,
+    "viewport": 360,
+    "overflow_px": 0
+   }
+  },
+  "768": {
+   "contrast": [
+    {
+     "sel": "p.muted",
+     "ratio": 1.77,
+     "need": 4.5,
+     "px": 13,
+     "text": "All fields are required to personalise y"
+    }
+   ],
+   "contrast_unknown": 0,
+   "targets": [
+    {
+     "sel": "#email",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#pw",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#phone",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#dob",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#f button.btn",
+     "w": 104,
+     "h": 42,
+     "hard": false
+    }
+   ],
+   "names": [],
+   "media": [],
+   "headings": [],
+   "small_text": [],
+   "widows": [],
+   "grid_orphans": [],
+   "card_rows": [],
+   "baselines": [],
+   "control_heights": [],
+   "nested_radius": [],
+   "near_miss_edges": [],
+   "pad_asymmetry": [],
+   "ratios": [],
+   "icon_sizes": [],
+   "heading_prox": [],
+   "census": {
+    "radii": {
+     "8px": 4,
+     "10px": 1
+    },
+    "shadows": 0,
+    "shadow_values": {},
+    "font_sizes": {
+     "18px": 1,
+     "24px": 1,
+     "13px": 1,
+     "14px": 4,
+     "16px": 1
+    },
+    "font_families": {
+     "system-ui": 7,
+     "Arial": 1
+    },
+    "section_padding": [
+     {
+      "sel": "header",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "h2",
+      "top": "0px",
+      "bottom": "0px"
+     },
+     {
+      "sel": "p.muted",
+      "top": "0px",
+      "bottom": "0px"
+     },
+     {
+      "sel": "#f",
+      "top": "0px",
+      "bottom": "0px"
+     }
+    ]
+   },
+   "gutters": [],
+   "chip_heights": [],
+   "table_align": [],
+   "table_sticky": [],
+   "overflow": {
+    "scrollWidth": 768,
+    "viewport": 768,
+    "overflow_px": 0
+   }
+  },
+  "1280": {
+   "contrast": [
+    {
+     "sel": "p.muted",
+     "ratio": 1.77,
+     "need": 4.5,
+     "px": 13,
+     "text": "All fields are required to personalise y"
+    }
+   ],
+   "contrast_unknown": 0,
+   "targets": [
+    {
+     "sel": "#email",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#pw",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#phone",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#dob",
+     "w": 688,
+     "h": 40,
+     "hard": false
+    },
+    {
+     "sel": "#f button.btn",
+     "w": 104,
+     "h": 42,
+     "hard": false
+    }
+   ],
+   "names": [],
+   "media": [],
+   "headings": [],
+   "small_text": [],
+   "widows": [],
+   "grid_orphans": [],
+   "card_rows": [],
+   "baselines": [],
+   "control_heights": [],
+   "nested_radius": [],
+   "near_miss_edges": [],
+   "pad_asymmetry": [],
+   "ratios": [],
+   "icon_sizes": [],
+   "heading_prox": [],
+   "census": {
+    "radii": {
+     "8px": 4,
+     "10px": 1
+    },
+    "shadows": 0,
+    "shadow_values": {},
+    "font_sizes": {
+     "18px": 1,
+     "24px": 1,
+     "13px": 1,
+     "14px": 4,
+     "16px": 1
+    },
+    "font_families": {
+     "system-ui": 7,
+     "Arial": 1
+    },
+    "section_padding": [
+     {
+      "sel": "header",
+      "top": "14px",
+      "bottom": "14px"
+     },
+     {
+      "sel": "h2",
+      "top": "0px",
+      "bottom": "0px"
+     },
+     {
+      "sel": "p.muted",
+      "top": "0px",
+      "bottom": "0px"
+     },
+     {
+      "sel": "#f",
+      "top": "0px",
+      "bottom": "0px"
+     }
+    ]
+   },
+   "gutters": [],
+   "chip_heights": [],
+   "table_align": [],
+   "table_sticky": [],
+   "overflow": {
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "overflow_px": 0
+   },
+   "focus_invisible": []
+  }
+ }
+}

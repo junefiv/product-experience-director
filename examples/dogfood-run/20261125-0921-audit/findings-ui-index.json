@@ -1,0 +1,123 @@
+[
+  {
+    "finding_id": "PXD-001",
+    "run_id": "20261125-0921-audit",
+    "title": "WCAG 2.2 SC 1.4.3 (contrast minimum): 3 candidate(s) (contrast)",
+    "kind": "problem",
+    "source_agent": "ui-quality-auditor",
+    "source_method": "uicheck-measure",
+    "category": "QA",
+    "flags": [
+      "ACCESSIBILITY_FAILURE"
+    ],
+    "severity": "critical",
+    "confidence": "medium",
+    "evidence_status": "unverified",
+    "evidence_basis": [
+      "measurement"
+    ],
+    "where": "http://127.0.0.1:8765/index.html",
+    "actual_outcome": "contrast: 3 item(s) at widths 360,768,1280",
+    "measurement_refs": [
+      "measurements/uicheck-index.json#contrast"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/index.html_360.png"
+    ],
+    "design_reference": [
+      "WCAG 2.2 SC 1.4.3 (contrast minimum)"
+    ],
+    "status": "unverified",
+    "root_cause_cluster": "low-contrast-muted-text"
+  },
+  {
+    "finding_id": "PXD-002",
+    "run_id": "20261125-0921-audit",
+    "title": "WCAG 2.2 SC 2.5.8 (target size minimum): 1 candidate(s) (targets)",
+    "kind": "problem",
+    "source_agent": "ui-quality-auditor",
+    "source_method": "uicheck-measure",
+    "category": "QA",
+    "flags": [
+      "ACCESSIBILITY_FAILURE"
+    ],
+    "severity": "critical",
+    "confidence": "medium",
+    "evidence_status": "unverified",
+    "evidence_basis": [
+      "measurement"
+    ],
+    "where": "http://127.0.0.1:8765/index.html",
+    "actual_outcome": "targets: 1 item(s) at widths 360,768,1280",
+    "measurement_refs": [
+      "measurements/uicheck-index.json#targets"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/index.html_360.png"
+    ],
+    "design_reference": [
+      "WCAG 2.2 SC 2.5.8 (target size minimum)"
+    ],
+    "status": "unverified"
+  },
+  {
+    "finding_id": "PXD-003",
+    "run_id": "20261125-0921-audit",
+    "title": "Single-word last lines: 1 candidate(s) (widows)",
+    "kind": "problem",
+    "source_agent": "ui-quality-auditor",
+    "source_method": "uicheck-measure",
+    "category": "UI",
+    "flags": [
+      "TYPOGRAPHY_ISSUE"
+    ],
+    "severity": "polish",
+    "confidence": "medium",
+    "evidence_status": "unverified",
+    "evidence_basis": [
+      "measurement"
+    ],
+    "where": "http://127.0.0.1:8765/index.html",
+    "actual_outcome": "widows: 1 item(s) at widths 360",
+    "measurement_refs": [
+      "measurements/uicheck-index.json#widows"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/index.html_360.png"
+    ],
+    "design_reference": [
+      "Single-word last lines"
+    ],
+    "status": "unverified"
+  },
+  {
+    "finding_id": "PXD-004",
+    "run_id": "20261125-0921-audit",
+    "title": "Asymmetric padding: 1 candidate(s) (pad_asymmetry)",
+    "kind": "problem",
+    "source_agent": "ui-quality-auditor",
+    "source_method": "uicheck-measure",
+    "category": "UI",
+    "flags": [
+      "SPACING_INCONSISTENCY"
+    ],
+    "severity": "polish",
+    "confidence": "medium",
+    "evidence_status": "unverified",
+    "evidence_basis": [
+      "measurement"
+    ],
+    "where": "http://127.0.0.1:8765/index.html",
+    "actual_outcome": "pad_asymmetry: 1 item(s) at widths 360,768,1280",
+    "measurement_refs": [
+      "measurements/uicheck-index.json#pad_asymmetry"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/index.html_360.png"
+    ],
+    "design_reference": [
+      "Asymmetric padding"
+    ],
+    "status": "unverified"
+  }
+]

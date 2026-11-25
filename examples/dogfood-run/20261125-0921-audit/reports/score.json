@@ -1,0 +1,29 @@
+{
+  "pxd_score": {
+    "score": 38.2,
+    "complete": false,
+    "missing_areas": [
+      "product_value",
+      "cx",
+      "resilience"
+    ],
+    "coverage_weight": 55,
+    "used": {
+      "ux": 30,
+      "ui": 55,
+      "accessibility": 25
+    }
+  },
+  "native_scores": {
+    "ui_ux_audit_100": 50,
+    "design_review_4": 1
+  },
+  "release_gate": "blocked",
+  "reasons": [
+    "PXD-001 The only way to add a habit is an unlabelled 22 px '⋯' button (critical)",
+    "PXD-002 Grey helper text fails contrast (1.77-1.9:1) on every page (critical)",
+    "PXD-003 'Saved ✓' toast appears even when nothing is saved (FALSE_SUCCESS)",
+    "PXD-004 Landing page never says it is a habit tracker (TASK_FAILED)",
+    "to verify: PXD-005 WCAG 2.2 SC 2.5.8 (target size minimum): 1 candidate(s) (targets) (critical)"
+  ]
+}

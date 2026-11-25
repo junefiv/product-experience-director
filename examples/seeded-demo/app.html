@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · Dailybit</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header style="position:relative"><span class="brand">Today</span>
+  <button class="icon-btn" id="more">⋯</button>
+  <nav class="menu" id="menu"><a href="#" id="new">New entry</a><a href="#" id="stats-link">Insights</a></nav>
+</header>
+<main>
+  <div id="list"></div>
+  <p class="muted" id="empty">Nothing here yet.</p>
+  <div class="card" id="form" hidden>
+    <h3>New entry</h3>
+    <label for="name">Name</label><input id="name">
+    <label for="time">Reminder time</label><input id="time" placeholder="HH:MM">
+    <p><button class="btn" id="save">Save</button> <button class="btn light" id="cancel">Cancel</button></p>
+  </div>
+  <div class="card" id="stats" hidden>
+    <h3>Insights</h3>
+    <table class="stats"><tr><th>Habit</th><th>Streak</th><th>Best</th><th>Completion rate</th></tr><tbody id="rows"></tbody></table>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var habits = JSON.parse(sessionStorage.getItem('habits') || '[{"name":"Read 10 pages","done":false}]');
+function save() { sessionStorage.setItem('habits', JSON.stringify(habits)); }
+function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; setTimeout(function () { el.style.display = 'none'; }, 1800); }
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function render() {
+  var list = document.getElementById('list'); list.innerHTML = '';
+  habits.forEach(function (h) {
+    var d = document.createElement('div'); d.className = 'card habit' + (h.done ? ' done' : '');
+    d.innerHTML = '<span>' + esc(h.name) + '</span>';
+    var b = document.createElement('button'); b.className = 'check'; b.setAttribute('aria-label', 'Mark ' + h.name + ' done'); b.textContent = h.done ? '✓' : '';
+    b.onclick = function () { h.done = !h.done; save(); render(); toast(h.done ? 'Nice! Marked done' : 'Marked not done'); };
+    d.appendChild(b); list.appendChild(d);
+  });
+  document.getElementById('empty').hidden = habits.length > 0;
+  document.getElementById('rows').innerHTML = habits.map(function (h) { return '<tr><td>' + esc(h.name) + '</td><td>0</td><td>0</td><td>0%</td></tr>'; }).join('');
+}
+document.getElementById('more').onclick = function () { document.getElementById('menu').classList.toggle('open'); };
+document.getElementById('new').onclick = function (e) { e.preventDefault(); document.getElementById('menu').classList.remove('open'); document.getElementById('form').hidden = false; };
+document.getElementById('stats-link').onclick = function (e) { e.preventDefault(); document.getElementById('menu').classList.remove('open'); document.getElementById('stats').hidden = false; };
+document.getElementById('cancel').onclick = function () { document.getElementById('form').hidden = true; };
+document.getElementById('save').onclick = function () {
+  var name = document.getElementById('name').value.trim();
+  var time = document.getElementById('time').value.trim();
+  toast('Saved ✓');
+  if (!name || !/^\d{1,2}:\d{2}$/.test(time)) return;
+  habits.push({ name: name, done: false }); save(); render();
+  document.getElementById('form').hidden = true;
+};
+render();
+</script>
+</body></html>

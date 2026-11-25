@@ -1,0 +1,272 @@
+[
+  {
+    "finding_id": "PXD-001",
+    "run_id": "20261125-0921-audit",
+    "title": "Hesitation on task 'add-habit'",
+    "kind": "problem",
+    "source_agent": "synthetic-user",
+    "source_method": "goal-driven",
+    "category": "UX",
+    "flags": [
+      "HESITATION"
+    ],
+    "severity": "major",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "observed-behaviour",
+      "synthetic-opinion"
+    ],
+    "affected_personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu",
+      "P-switcher-mina"
+    ],
+    "runs_affected": "3/3",
+    "task_id": "add-habit",
+    "where": "http://127.0.0.1:8765/",
+    "expected_outcome": "Start using the app for the daily habit you have in mind, so that it shows up in your list for today.",
+    "actual_outcome": "step 1: Get started, Log in (not an account holder, so no), read the vague text again, nothing useful; step 1: Tap 'Get started' and hope it explains itself, Tap 'Log in' (I have no account), Close it, since I can't tell what this is; step 2: leave, fill in; step 7: retry, change a field; step 8: phone, date of birth, password",
+    "screenshot_refs": [],
+    "persona_quotes": [
+      "It does not say what this is, but the big button is the only thing my thumb can hit, so I'll tap it.",
+      "Four fields before I even see anything useful, and my kid is wriggling. I'll push on because it fits on one screen.",
+      "Fine, just typing."
+    ],
+    "status": "open",
+    "root_cause_cluster": "value-and-data-before-app",
+    "journey_stage": "onboarding",
+    "root_cause": "The landing page does not say what the product does, and the only path in is a 4-field sign-up (phone, birth date) before any value."
+  },
+  {
+    "finding_id": "PXD-002",
+    "run_id": "20261125-0921-audit",
+    "title": "Task Failed on task 'add-habit'",
+    "kind": "problem",
+    "source_agent": "synthetic-user",
+    "source_method": "goal-driven",
+    "category": "UX",
+    "flags": [
+      "TASK_FAILED"
+    ],
+    "severity": "critical",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "observed-behaviour",
+      "synthetic-opinion"
+    ],
+    "affected_personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu",
+      "P-switcher-mina"
+    ],
+    "runs_affected": "3/3",
+    "task_id": "add-habit",
+    "where": "http://127.0.0.1:8765/",
+    "expected_outcome": "Start using the app for the daily habit you have in mind, so that it shows up in your list for today.",
+    "actual_outcome": "stop_reason=gave-up",
+    "screenshot_refs": [],
+    "persona_quotes": [
+      "It does not say what this is, but the big button is the only thing my thumb can hit, so I'll tap it.",
+      "Four fields before I even see anything useful, and my kid is wriggling. I'll push on because it fits on one screen.",
+      "Fine, just typing."
+    ],
+    "status": "open",
+    "root_cause_cluster": "value-and-data-before-app",
+    "journey_stage": "onboarding",
+    "root_cause": "The landing page does not say what the product does, and the only path in is a 4-field sign-up (phone, birth date) before any value."
+  },
+  {
+    "finding_id": "PXD-003",
+    "run_id": "20261125-0921-audit",
+    "title": "Unclear Label on task 'add-habit'",
+    "kind": "problem",
+    "source_agent": "synthetic-user",
+    "source_method": "goal-driven",
+    "category": "UX",
+    "flags": [
+      "UNCLEAR_LABEL"
+    ],
+    "severity": "minor",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "observed-behaviour",
+      "synthetic-opinion"
+    ],
+    "affected_personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu",
+      "P-switcher-mina"
+    ],
+    "runs_affected": "3/3",
+    "task_id": "add-habit",
+    "where": "http://127.0.0.1:8765/",
+    "expected_outcome": "Start using the app for the daily habit you have in mind, so that it shows up in your list for today.",
+    "actual_outcome": "step 1: 'Elevate your everyday synergy' / 'The next-generation platform for holistic momentum.' - I can't tell what the app does. Nothing mentions habits, water, tracking or a daily list.; step 1: 'Elevate your everyday synergy' / 'next-generation platform for holistic momentum' - do not say what the app does; step 1: Elevate your everyday synergy / holistic momentum (does not say it is for habits); step 2: 'All fields are required to personalise your experience' - pale small text, and not a real reason to need my phone number and birth date for a walking reminder; step 2: All fields are requi",
+    "screenshot_refs": [],
+    "persona_quotes": [
+      "It does not say what this is, but the big button is the only thing my thumb can hit, so I'll tap it.",
+      "Four fields before I even see anything useful, and my kid is wriggling. I'll push on because it fits on one screen.",
+      "Fine, just typing."
+    ],
+    "status": "open",
+    "root_cause_cluster": "value-and-data-before-app",
+    "journey_stage": "onboarding",
+    "root_cause": "The landing page does not say what the product does, and the only path in is a 4-field sign-up (phone, birth date) before any value."
+  },
+  {
+    "finding_id": "PXD-004",
+    "run_id": "20261125-0921-audit",
+    "title": "Wrong Turn on task 'add-habit'",
+    "kind": "problem",
+    "source_agent": "synthetic-user",
+    "source_method": "goal-driven",
+    "category": "UX",
+    "flags": [
+      "WRONG_TURN"
+    ],
+    "severity": "major",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "observed-behaviour",
+      "synthetic-opinion"
+    ],
+    "affected_personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu",
+      "P-switcher-mina"
+    ],
+    "runs_affected": "3/3",
+    "task_id": "add-habit",
+    "where": "http://127.0.0.1:8765/",
+    "expected_outcome": "Start using the app for the daily habit you have in mind, so that it shows up in your list for today.",
+    "actual_outcome": "1 unmet expectation(s); 2 unmet expectation(s); 4 unmet expectation(s)",
+    "screenshot_refs": [],
+    "persona_quotes": [
+      "It does not say what this is, but the big button is the only thing my thumb can hit, so I'll tap it.",
+      "Four fields before I even see anything useful, and my kid is wriggling. I'll push on because it fits on one screen.",
+      "Fine, just typing."
+    ],
+    "status": "open",
+    "root_cause_cluster": "value-and-data-before-app",
+    "journey_stage": "onboarding",
+    "root_cause": "The landing page does not say what the product does, and the only path in is a 4-field sign-up (phone, birth date) before any value."
+  },
+  {
+    "finding_id": "PXD-005",
+    "run_id": "20261125-0921-audit",
+    "title": "Hesitation on task 'add-habit-inapp'",
+    "kind": "problem",
+    "source_agent": "synthetic-user",
+    "source_method": "return-user",
+    "category": "UX",
+    "flags": [
+      "HESITATION"
+    ],
+    "severity": "minor",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "observed-behaviour",
+      "synthetic-opinion"
+    ],
+    "affected_personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu"
+    ],
+    "runs_affected": "2/2",
+    "task_id": "add-habit-inapp",
+    "where": "http://127.0.0.1:8765/app.html",
+    "expected_outcome": "Add the daily habit you have in mind so that it shows up in your list for today.",
+    "actual_outcome": "step 1: tap the '...', tap the existing circle, scroll; step 1: tiny dots might be a menu, nothing else on screen to tap, the circle might tick the item",
+    "screenshot_refs": [],
+    "persona_quotes": [
+      "Where's the plus? Nothing here, I'll try the dots in the corner.",
+      "Entry... probably it. Not sure it's a habit, but it's the only add-looking thing.",
+      "Why is it empty? Tapping the field again."
+    ],
+    "status": "open",
+    "root_cause_cluster": "hidden-add-action",
+    "journey_stage": "activation",
+    "root_cause": "Adding a habit is only reachable through an unlabelled 22 px overflow button labelled 'New entry'."
+  },
+  {
+    "finding_id": "PXD-006",
+    "run_id": "20261125-0921-audit",
+    "title": "Unclear Label on task 'add-habit-inapp'",
+    "kind": "problem",
+    "source_agent": "synthetic-user",
+    "source_method": "return-user",
+    "category": "UX",
+    "flags": [
+      "UNCLEAR_LABEL"
+    ],
+    "severity": "minor",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "observed-behaviour",
+      "synthetic-opinion"
+    ],
+    "affected_personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu"
+    ],
+    "runs_affected": "2/2",
+    "task_id": "add-habit-inapp",
+    "where": "http://127.0.0.1:8765/app.html",
+    "expected_outcome": "Add the daily habit you have in mind so that it shows up in your list for today.",
+    "actual_outcome": "step 1: No visible add button; had to guess the '...' hides it; step 1: Small '...' symbol with no label; step 2: 'New entry' is vague; I would say 'New habit'; step 2: 'New entry' wording rather than add habit; step 5: HH:MM placeholder",
+    "screenshot_refs": [],
+    "persona_quotes": [
+      "Where's the plus? Nothing here, I'll try the dots in the corner.",
+      "Entry... probably it. Not sure it's a habit, but it's the only add-looking thing.",
+      "Why is it empty? Tapping the field again."
+    ],
+    "status": "open",
+    "root_cause_cluster": "hidden-add-action",
+    "journey_stage": "activation",
+    "root_cause": "Adding a habit is only reachable through an unlabelled 22 px overflow button labelled 'New entry'."
+  },
+  {
+    "finding_id": "PXD-007",
+    "run_id": "20261125-0921-audit",
+    "title": "Wrong Turn on task 'add-habit-inapp'",
+    "kind": "problem",
+    "source_agent": "synthetic-user",
+    "source_method": "return-user",
+    "category": "UX",
+    "flags": [
+      "WRONG_TURN"
+    ],
+    "severity": "minor",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "observed-behaviour",
+      "synthetic-opinion"
+    ],
+    "affected_personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu"
+    ],
+    "runs_affected": "2/2",
+    "task_id": "add-habit-inapp",
+    "where": "http://127.0.0.1:8765/app.html",
+    "expected_outcome": "Add the daily habit you have in mind so that it shows up in your list for today.",
+    "actual_outcome": "1 unmet expectation(s); 2 unmet expectation(s)",
+    "screenshot_refs": [],
+    "persona_quotes": [
+      "Where's the plus? Nothing here, I'll try the dots in the corner.",
+      "Entry... probably it. Not sure it's a habit, but it's the only add-looking thing.",
+      "Why is it empty? Tapping the field again."
+    ],
+    "status": "open",
+    "root_cause_cluster": "hidden-add-action",
+    "journey_stage": "activation",
+    "root_cause": "Adding a habit is only reachable through an unlabelled 22 px overflow button labelled 'New entry'."
+  }
+]

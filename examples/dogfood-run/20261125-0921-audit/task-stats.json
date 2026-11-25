@@ -1,0 +1,54 @@
+{
+  "weak_signals": [
+    {
+      "finding_id": "WEAK-001",
+      "run_id": "20261125-0921-audit",
+      "title": "Unhelpful Error on task 'add-habit'",
+      "kind": "problem",
+      "source_agent": "synthetic-user",
+      "source_method": "goal-driven",
+      "category": "UX",
+      "flags": [
+        "UNHELPFUL_ERROR"
+      ],
+      "severity": "major",
+      "confidence": "medium",
+      "evidence_status": "observed",
+      "evidence_basis": [
+        "observed-behaviour",
+        "synthetic-opinion"
+      ],
+      "affected_personas": [
+        "P-busy-dana"
+      ],
+      "runs_affected": "1/3",
+      "task_id": "add-habit",
+      "where": "http://127.0.0.1:8765/",
+      "expected_outcome": "Start using the app for the daily habit you have in mind, so that it shows up in your list for today.",
+      "actual_outcome": "step 6: ERR_422 validation_failed; step 7: ERR_422 validation_failed; step 9: ERR_422 validation_failed",
+      "screenshot_refs": [],
+      "persona_quotes": [
+        "It does not say what this is, but the big button is the only thing my thumb can hit, so I'll tap it.",
+        "Four fields before I even see anything useful, and my kid is wriggling. I'll push on because it fits on one screen.",
+        "Fine, just typing."
+      ],
+      "status": "open"
+    }
+  ],
+  "task_stats": {
+    "add-habit": {
+      "runs": 3,
+      "verified_successes": 0,
+      "unverified_runs": 0,
+      "success_rate": 0.0,
+      "median_efficiency": null
+    },
+    "add-habit-inapp": {
+      "runs": 2,
+      "verified_successes": 0,
+      "unverified_runs": 2,
+      "success_rate": 0.0,
+      "median_efficiency": null
+    }
+  }
+}

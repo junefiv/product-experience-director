@@ -1,0 +1,12 @@
+{
+  "run_id": "20261125-0921-audit",
+  "areas": {
+    "product_value": {"score": null, "rationale": "Not evaluated at quick depth (no discover / strategist pass).", "evidence_status": "unverified"},
+    "ux": {"score": 30, "rationale": "0/3 new users reached the app (verified); 2/2 returning users claimed success only after hunting for an unlabelled overflow button (success not independently verifiable). The save confirmation lies on invalid input.", "finding_refs": ["PXD-004", "PXD-001", "PXD-003", "PXD-006"], "evidence_status": "verified"},
+    "cx": {"score": null, "rationale": "Not evaluated at quick depth; onboarding problems are recorded as findings but no journey analysis was done.", "evidence_status": "unverified"},
+    "ui": {"score": 55, "rationale": "Clean card layout and a good check-off control, but a generic gradient hero, a hidden primary action and a table that overflows at 360 px.", "finding_refs": ["PXD-001", "PXD-004", "PXD-007", "PXD-011"], "evidence_status": "observed"},
+    "accessibility": {"score": 25, "rationale": "Helper text at 1.77-1.9:1 on every page; primary add action is a 22 px glyph button; Log in link 37x17 px.", "finding_refs": ["PXD-002", "PXD-001", "PXD-005"], "evidence_status": "verified"},
+    "resilience": {"score": null, "rationale": "Not evaluated: only one error path checked; no empty/offline/loading state review.", "evidence_status": "unverified"}
+  },
+  "native_scores": {"ui_ux_audit_100": 50, "design_review_4": 1}
+}

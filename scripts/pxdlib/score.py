@@ -29,16 +29,20 @@ def weighted_score(evaluation):
 
 def release_gate(findings, score_result=None):
     """Return (status, reasons). status in {'blocked', 'conditional', 'pass', 'insufficient-evidence'}."""
-    reasons = []
+    reasons, to_verify = [], []
     open_ = [f for f in findings if f.get("kind", "problem") == "problem" and f.get("status") not in ("verified-fixed", "wont-fix")]
     for f in open_:
         hard = set(f["flags"]) & RELEASE_BLOCKING_FLAGS
-        if f["severity"] == "blocker" or hard:
-            reasons.append(f"{f['finding_id']} {f['title']} ({', '.join(sorted(hard)) or f['severity']})")
-        elif "ACCESSIBILITY_FAILURE" in f["flags"] and f["severity"] in ("blocker", "critical"):
-            reasons.append(f"{f['finding_id']} critical accessibility failure")
+        blocking = f["severity"] == "blocker" or hard or ("ACCESSIBILITY_FAILURE" in f["flags"] and f["severity"] == "critical")
+        if not blocking:
+            continue
+        label = f"{f['finding_id']} {f['title']} ({', '.join(sorted(hard)) or f['severity']})"
+        # only evidence-backed problems block; unchecked candidates must be verified first
+        (reasons if f["evidence_status"] in ("verified", "observed") else to_verify).append(label)
     if reasons:
-        return "blocked", reasons
+        return "blocked", reasons + [f"to verify: {x}" for x in to_verify]
+    if to_verify:
+        return "conditional", [f"unverified potential blocker: {x}" for x in to_verify]
     if score_result is None or score_result.get("score") is None:
         return "insufficient-evidence", ["no area was scored"]
     if not score_result["complete"]:

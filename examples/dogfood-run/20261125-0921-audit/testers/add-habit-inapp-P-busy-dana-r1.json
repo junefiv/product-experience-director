@@ -1,0 +1,116 @@
+{
+ "task_id": "add-habit-inapp",
+ "persona_id": "P-busy-dana",
+ "run": 1,
+ "claimed_success": true,
+ "confirmation_seen": true,
+ "stop_reason": "done",
+ "steps_taken": 9,
+ "where_i_expected_it": null,
+ "overall_ease": 3,
+ "emotion_end": "relieved",
+ "would_return": true,
+ "value_understood": "A simple daily list where I add a habit with a reminder time and tick it off each day.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Today list with one item 'Read 10 pages' and a '...' at top right; no obvious add button",
+   "action": "Looked for how to add; tapped the '...' (first click was rejected by the tool, retried)",
+   "expectation": "A plus button or an add option",
+   "matched_expectation": false,
+   "hesitation": [
+    "tap the '...'",
+    "tap the existing circle",
+    "scroll"
+   ],
+   "confidence": 2,
+   "confusion": "No visible add button; had to guess the '...' hides it",
+   "error_seen": null,
+   "knew_how_to_fix": true,
+   "backtrack": false,
+   "think_aloud": "Where's the plus? Nothing here, I'll try the dots in the corner.",
+   "emotion": "puzzled"
+  },
+  {
+   "n": 2,
+   "screen": "Menu with 'New entry' and 'Insights'",
+   "action": "Tapped 'New entry'",
+   "expectation": "A way to add my habit",
+   "matched_expectation": true,
+   "hesitation": [
+    "'New entry' vs 'Insights'"
+   ],
+   "confidence": 3,
+   "confusion": "'New entry' is vague; I would say 'New habit'",
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Entry... probably it. Not sure it's a habit, but it's the only add-looking thing.",
+   "emotion": "unsure"
+  },
+  {
+   "n": 3,
+   "screen": "Short form with Name, Reminder time (HH:MM), Save, Cancel",
+   "action": "Tapped Name and typed 'Read 10 minutes before bed' (first attempt by coordinates did not register, field stayed empty)",
+   "expectation": "Text appears in the field",
+   "matched_expectation": false,
+   "hesitation": [],
+   "confidence": 3,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": true,
+   "backtrack": false,
+   "think_aloud": "Why is it empty? Tapping the field again.",
+   "emotion": "annoyed"
+  },
+  {
+   "n": 4,
+   "screen": "Name filled",
+   "action": "Tapped Reminder time and typed 21:30",
+   "expectation": "Time accepted",
+   "matched_expectation": true,
+   "hesitation": [
+    "HH:MM format, no time picker"
+   ],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Typing a time by hand is a bit fiddly but fine, it's short.",
+   "emotion": "fine"
+  },
+  {
+   "n": 5,
+   "screen": "Filled form",
+   "action": "Tapped Save",
+   "expectation": "Habit added to today's list",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "Big blue Save, easy for my thumb.",
+   "emotion": "hopeful"
+  },
+  {
+   "n": 6,
+   "screen": "Today list now showing 'Read 10 minutes before bed' under the first item, plus a small 'Saved ✓' toast at the bottom",
+   "action": "Checked result and closed tab",
+   "expectation": "See the new habit",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "knew_how_to_fix": null,
+   "backtrack": false,
+   "think_aloud": "There it is in my list. Done, I hope the reminder is set.",
+   "emotion": "relieved"
+  }
+ ],
+ "verified_success": null,
+ "verification_note": "Tester tab was closed before verification and the built-in browser saves no screenshots to disk; the same inputs (name + 21:30) add a habit when reproduced, but the original session could not be inspected."
+}

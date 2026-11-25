@@ -9,6 +9,8 @@ found them, but the ui-quality-auditor must confirm each on the screenshots (uic
 "Candidates are not findings").
 """
 
+import json
+
 UICHECK_MAP = {
     "contrast": ("ACCESSIBILITY_FAILURE", "QA", "critical", "WCAG 2.2 SC 1.4.3 (contrast minimum)"),
     "targets": ("ACCESSIBILITY_FAILURE", "QA", "major", "WCAG 2.2 SC 2.5.8 (target size minimum)"),
@@ -72,8 +74,12 @@ def from_uicheck(res, run_id, measurement_ref, shots=(), start_id=1):
         for k in list(UICHECK_MAP):
             items = r.get(k) or []
             if items:
-                slot = by_key.setdefault(k, {"items": [], "widths": set()})
-                slot["items"].extend(items)
+                slot = by_key.setdefault(k, {"items": [], "widths": set(), "seen": set()})
+                for it in items:  # the same element measured at several widths counts once
+                    sig = json.dumps(it, sort_keys=True, ensure_ascii=False)
+                    if sig not in slot["seen"]:
+                        slot["seen"].add(sig)
+                        slot["items"].append(it)
                 slot["widths"].add(int(w))
     out, n = [], start_id
     for k, slot in by_key.items():

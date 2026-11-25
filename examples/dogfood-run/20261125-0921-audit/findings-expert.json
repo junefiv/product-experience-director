@@ -1,0 +1,320 @@
+[
+  {
+    "finding_id": "PXD-101",
+    "run_id": "20261125-0921-audit",
+    "title": "Landing page never says it is a habit tracker",
+    "kind": "problem",
+    "source_agent": "product-designer",
+    "source_method": "design-review",
+    "category": "Product",
+    "flags": [
+      "VALUE_UNCLEAR",
+      "AI_SLOP"
+    ],
+    "severity": "critical",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "expert-judgement"
+    ],
+    "journey_stage": "comprehension",
+    "where": "index.html hero",
+    "actual_outcome": "Headline 'Elevate your everyday synergy' and sub-line 'The next-generation platform for holistic momentum.' on a generic purple-pink gradient; no mention of habits, tracking or reminders.",
+    "screenshot_refs": [
+      "screenshots/before/index.html_360.png"
+    ],
+    "before": "Hero: 'Elevate your everyday synergy' / 'The next-generation platform for holistic momentum.' / Get started",
+    "proposed_after": "Hero: 'Tick off your daily habits' / 'Add a habit, get a reminder, check it off in one tap.' / 'Add my first habit' leading straight into the app",
+    "why": "The first screen must state what the product does in the user's words.",
+    "design_reference": [
+      "Nielsen heuristic #2 - Match between system and the real world"
+    ],
+    "implementation_scope": [
+      "copy",
+      "ui"
+    ],
+    "effort": "S",
+    "status": "open",
+    "root_cause_cluster": "value-and-data-before-app"
+  },
+  {
+    "finding_id": "PXD-102",
+    "run_id": "20261125-0921-audit",
+    "title": "Phone number and date of birth demanded before any value",
+    "kind": "problem",
+    "source_agent": "product-designer",
+    "source_method": "design-review",
+    "category": "CX",
+    "flags": [
+      "ONBOARDING_FRICTION",
+      "TRUST_DEFICIT",
+      "DELAYED_VALUE"
+    ],
+    "severity": "critical",
+    "confidence": "high",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "expert-judgement"
+    ],
+    "journey_stage": "onboarding",
+    "where": "signup.html",
+    "actual_outcome": "Four required fields (email, password, mobile phone, date of birth) with the reason 'to personalise your experience' before the user sees any part of the product.",
+    "screenshot_refs": [
+      "screenshots/before/signup.html_360.png"
+    ],
+    "before": "Get started → 4-field account form → app",
+    "proposed_after": "Get started → add first habit (no account) → offer email-only sign-up to save it; drop phone and birth date",
+    "why": "Value before commitment; ask only for data the job needs.",
+    "design_reference": [
+      "Nielsen heuristic #8 - Aesthetic and minimalist design"
+    ],
+    "implementation_scope": [
+      "product",
+      "ux",
+      "frontend"
+    ],
+    "effort": "M",
+    "status": "open",
+    "root_cause_cluster": "value-and-data-before-app"
+  },
+  {
+    "finding_id": "PXD-103",
+    "run_id": "20261125-0921-audit",
+    "title": "Sign-up errors are bare codes (ERR_400, ERR_422 validation_failed)",
+    "kind": "problem",
+    "source_agent": "evidence-qa-analyst",
+    "source_method": "error-recovery",
+    "category": "UX",
+    "flags": [
+      "UNHELPFUL_ERROR"
+    ],
+    "severity": "major",
+    "confidence": "high",
+    "evidence_status": "verified",
+    "evidence_basis": [
+      "observed-behaviour"
+    ],
+    "where": "signup.html",
+    "journey_stage": "onboarding",
+    "expected_outcome": "An error that names the field and the expected format",
+    "actual_outcome": "Empty field → 'ERR_400'; phone '+15550100' (8 digits, rule needs 9-15) → 'ERR_422 validation_failed'; no field highlighted.",
+    "reproduction_steps": [
+      "Open signup.html",
+      "Fill email, password, phone +15550100, date 1990-01-01",
+      "Continue → ERR_422",
+      "Clear phone, Continue → ERR_400"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/qa-signup-err422.png",
+      "screenshots/before/qa-signup-err400.png"
+    ],
+    "measurement_refs": [
+      "traces/qa-signup.json"
+    ],
+    "before": "ERR_422 validation_failed",
+    "proposed_after": "'Enter your mobile number with country code, e.g. +82 10 1234 5678' under the phone field (or remove the field, see PXD-102)",
+    "why": "Errors must say what went wrong and how to fix it.",
+    "design_reference": [
+      "Nielsen heuristic #9 - Help users recognize, diagnose, and recover from errors",
+      "WCAG 2.2 SC 3.3.1 (error identification)"
+    ],
+    "implementation_scope": [
+      "copy",
+      "frontend"
+    ],
+    "effort": "S",
+    "status": "open"
+  },
+  {
+    "finding_id": "PXD-104",
+    "run_id": "20261125-0921-audit",
+    "title": "Grey helper text fails contrast (1.77-1.9:1) on every page",
+    "kind": "problem",
+    "source_agent": "ui-quality-auditor",
+    "source_method": "uicheck-measure",
+    "category": "QA",
+    "flags": [
+      "ACCESSIBILITY_FAILURE"
+    ],
+    "severity": "critical",
+    "confidence": "high",
+    "evidence_status": "verified",
+    "evidence_basis": [
+      "measurement"
+    ],
+    "where": ".muted (index, signup, app)",
+    "actual_outcome": "'Log in' 1.9:1, 'Join a community...' 1.9:1, '© 2026 Dailybit' 1.77:1, 'All fields are required...' 1.77:1 at 13px; AA needs 4.5:1. Confirmed on screenshots: text is barely visible.",
+    "measurement_refs": [
+      "measurements/uicheck-index.json",
+      "measurements/uicheck-signup.json"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/index.html_360.png",
+      "screenshots/before/signup.html_360.png"
+    ],
+    "before": ".muted { color: #b9bcc6 }",
+    "proposed_after": ".muted { color: #5b6275 } (about 6:1 on white)",
+    "why": "Body and helper text must meet 4.5:1.",
+    "design_reference": [
+      "WCAG 2.2 SC 1.4.3 (contrast minimum)"
+    ],
+    "implementation_scope": [
+      "ui"
+    ],
+    "effort": "S",
+    "status": "open",
+    "root_cause_cluster": "low-contrast-muted-text"
+  },
+  {
+    "finding_id": "PXD-105",
+    "run_id": "20261125-0921-audit",
+    "title": "The only way to add a habit is an unlabelled 22 px '⋯' button",
+    "kind": "problem",
+    "source_agent": "ui-quality-auditor",
+    "source_method": "uicheck-measure",
+    "category": "QA",
+    "flags": [
+      "ACCESSIBILITY_FAILURE",
+      "DISCOVERABILITY"
+    ],
+    "severity": "critical",
+    "confidence": "high",
+    "evidence_status": "verified",
+    "evidence_basis": [
+      "measurement",
+      "expert-judgement"
+    ],
+    "where": "app.html header #more",
+    "actual_outcome": "#more is 22x22 px (hard floor 24 px), accessible name is the glyph '⋯'; adding a habit is behind it as 'New entry'. No visible add button on the Today screen.",
+    "measurement_refs": [
+      "measurements/uicheck-app.json"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/app-states_360.png",
+      "screenshots/before/app-states_360_step1.png"
+    ],
+    "before": "'⋯' (22 px) → menu 'New entry'",
+    "proposed_after": "A visible 48 px '+ Add habit' button under today's list; keep the overflow menu for Insights only",
+    "why": "Primary actions must be visible and large enough to hit with a thumb.",
+    "design_reference": [
+      "WCAG 2.2 SC 2.5.8 (target size minimum)",
+      "Nielsen heuristic #6 - Recognition rather than recall"
+    ],
+    "implementation_scope": [
+      "ui",
+      "frontend"
+    ],
+    "effort": "S",
+    "status": "open",
+    "root_cause_cluster": "hidden-add-action"
+  },
+  {
+    "finding_id": "PXD-106",
+    "run_id": "20261125-0921-audit",
+    "title": "Insights table overflows the screen by 91 px at 360 px width",
+    "kind": "problem",
+    "source_agent": "ui-quality-auditor",
+    "source_method": "uicheck-measure",
+    "category": "QA",
+    "flags": [
+      "RESPONSIVE_BREAK"
+    ],
+    "severity": "major",
+    "confidence": "high",
+    "evidence_status": "verified",
+    "evidence_basis": [
+      "measurement"
+    ],
+    "where": "app.html Insights",
+    "actual_outcome": "After opening Insights, document scrollWidth exceeds the 360 px viewport by 91 px; 'Completion rate' column cut off.",
+    "measurement_refs": [
+      "measurements/render-app-states.jsonl"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/app-states_360_step2.png"
+    ],
+    "before": "table.stats { width: 420px }",
+    "proposed_after": "width: 100% with a stacked layout or horizontal scroll container under 400 px",
+    "why": "Content must reflow at narrow widths.",
+    "design_reference": [
+      "WCAG 2.2 SC 1.4.10 (reflow)"
+    ],
+    "implementation_scope": [
+      "ui"
+    ],
+    "effort": "S",
+    "status": "open"
+  },
+  {
+    "finding_id": "PXD-107",
+    "run_id": "20261125-0921-audit",
+    "title": "'Saved ✓' toast appears even when nothing is saved",
+    "kind": "problem",
+    "source_agent": "evidence-qa-analyst",
+    "source_method": "edge-case-data",
+    "category": "UX",
+    "flags": [
+      "FALSE_SUCCESS"
+    ],
+    "severity": "critical",
+    "confidence": "high",
+    "evidence_status": "verified",
+    "evidence_basis": [
+      "observed-behaviour"
+    ],
+    "where": "app.html New entry form",
+    "expected_outcome": "Empty form is refused with a message; nothing claims success",
+    "actual_outcome": "Tapping Save on an empty New entry form shows 'Saved ✓' while the list stays unchanged and the form stays open.",
+    "reproduction_steps": [
+      "Open app.html",
+      "⋯ → New entry",
+      "Save with empty fields → toast 'Saved ✓', no new habit"
+    ],
+    "screenshot_refs": [
+      "screenshots/before/app-form_360_step3.png"
+    ],
+    "measurement_refs": [
+      "measurements/render-app-form.jsonl"
+    ],
+    "before": "toast('Saved ✓') before validation",
+    "proposed_after": "Validate first; show the toast only after the habit is added; inline error on the failing field",
+    "why": "Feedback must reflect the real system state.",
+    "design_reference": [
+      "Nielsen heuristic #1 - Visibility of system status"
+    ],
+    "implementation_scope": [
+      "frontend"
+    ],
+    "effort": "S",
+    "status": "open"
+  },
+  {
+    "finding_id": "PXD-108",
+    "run_id": "20261125-0921-audit",
+    "title": "Checking a habit off is one large tap with clear feedback",
+    "kind": "positive",
+    "source_agent": "product-designer",
+    "source_method": "design-review",
+    "category": "UX",
+    "flags": [
+      "POSITIVE"
+    ],
+    "severity": "polish",
+    "confidence": "medium",
+    "evidence_status": "observed",
+    "evidence_basis": [
+      "measurement",
+      "expert-judgement"
+    ],
+    "where": "app.html Today list",
+    "actual_outcome": "Round 48 px check button per habit with an accessible name ('Mark Read 10 pages done') and a toast; uicheck found no target or name problem on it.",
+    "screenshot_refs": [
+      "screenshots/before/app-states_360.png"
+    ],
+    "measurement_refs": [
+      "measurements/uicheck-app.json"
+    ],
+    "preserve": true,
+    "status": "open"
+  }
+]

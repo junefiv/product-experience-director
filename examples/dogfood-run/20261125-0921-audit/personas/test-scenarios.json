@@ -1,0 +1,44 @@
+[
+  {
+    "task_id": "first-look",
+    "test_type": "first-impression",
+    "goal": "You heard about this app from a friend. Look at it for a moment and decide what it is for and whether you would continue.",
+    "start": "http://127.0.0.1:8765/",
+    "success_check": "Tester's value_understood mentions habits / daily tracking (comprehension), judged by the director from the run JSON",
+    "optimal_steps": 1,
+    "personas": [
+      "P-switcher-mina",
+      "P-cautious-jongsu",
+      "P-busy-dana"
+    ],
+    "journey_stage": "comprehension"
+  },
+  {
+    "task_id": "add-habit",
+    "test_type": "goal-driven",
+    "goal": "Start using the app for the daily habit you have in mind, so that it shows up in your list for today.",
+    "start": "http://127.0.0.1:8765/",
+    "credentials_ref": "seeded-demo-tester",
+    "success_check": "After the run, the new habit appears in the Today list (sessionStorage 'habits' contains it, visible in app.html)",
+    "optimal_steps": 10,
+    "personas": [
+      "P-switcher-mina",
+      "P-cautious-jongsu",
+      "P-busy-dana"
+    ],
+    "journey_stage": "activation"
+  },
+  {
+    "task_id": "add-habit-inapp",
+    "test_type": "return-user",
+    "goal": "Add the daily habit you have in mind so that it shows up in your list for today.",
+    "start": "http://127.0.0.1:8765/app.html",
+    "success_check": "New habit visible in the Today list after the run",
+    "optimal_steps": 5,
+    "personas": [
+      "P-busy-dana",
+      "P-cautious-jongsu"
+    ],
+    "journey_stage": "activation"
+  }
+]

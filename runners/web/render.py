@@ -50,14 +50,16 @@ def main():
             pg.wait_for_timeout(400)
             f = out / f"{a.name}_{w}.png"
             pg.screenshot(path=str(f), full_page=a.full)
-            print(json.dumps({"file": str(f), "width": w, "step": 0}))
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            print(json.dumps({"file": str(f), "width": w, "step": 0, "overflow_px": max(0, sw - w)}))
             for i, sel in enumerate([s for s in a.clicks.split(",") if s.strip()], 1):
                 try:
                     pg.click(sel.strip(), timeout=3000)
                     pg.wait_for_timeout(300)
                     f = out / f"{a.name}_{w}_step{i}.png"
                     pg.screenshot(path=str(f), full_page=a.full)
-                    print(json.dumps({"file": str(f), "width": w, "step": i, "selector": sel}))
+                    sw = pg.evaluate("document.documentElement.scrollWidth")
+                    print(json.dumps({"file": str(f), "width": w, "step": i, "selector": sel, "overflow_px": max(0, sw - w)}))
                 except Exception as e:  # record, never hide
                     print(json.dumps({"error": str(e).splitlines()[0], "width": w, "step": i, "selector": sel}))
                     break

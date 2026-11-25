@@ -25,6 +25,6 @@ For each `testers/<task>-<persona>-r<n>.json`: check the scenario's `success_che
 `python "${CLAUDE_PLUGIN_ROOT}/scripts/pxd.py" merge <run>/findings-*.json --run-id <id> --out <run>/findings.json` then read the result: assign `root_cause_cluster` slugs where several findings share one cause (e.g. `value-after-signup`) and merge again. Validate: `pxd.py validate <run>/findings.json`.
 
 ## 5. Regression (improve, regression)
-After a change: rerun the same scenarios with the same personas (fresh state), the project's own tests/build, and `pxd.py regress <baseline>/findings.json <new>/findings.json`. Any new blocker/critical, any `FUNCTIONAL_REGRESSION`, or a lost preserved positive = **regressed**. Check the changed screens on the device/browser, not just in code.
+After a change: rerun the same scenarios with the same personas (fresh state), the project's own tests/build, and `pxd.py regress <baseline_run_dir> <new_run_dir> [--retested IDs checked by hand]` (absent findings count as fixed only if their evidence was re-produced). Any new blocker/critical, any `FUNCTIONAL_REGRESSION`, or a lost preserved positive = **regressed**. Check the changed screens on the device/browser, not just in code.
 
 Report: counts by evidence status, what you downgraded and why, what could not be verified.

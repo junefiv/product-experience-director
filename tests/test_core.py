@@ -77,6 +77,15 @@ class FlagTests(unittest.TestCase):
         for f in found:
             self.assertEqual(validate_named(f, "finding"), [], f)
 
+    def test_runs_counted_per_persona(self):
+        # regression: three personas each on their run 1 must count as 3 runs, not 1
+        runs = [dict(trun(1, False, claimed=False), persona_id=p) for p in ("P-a", "P-b", "P-c")]
+        found, _, stats = flags.aggregate(runs, self.SC, RUN)
+        tf = [f for f in found if "TASK_FAILED" in f["flags"]][0]
+        self.assertEqual(tf["runs_affected"], "3/3")
+        self.assertEqual(tf["affected_personas"], ["P-a", "P-b", "P-c"])
+        self.assertEqual(stats["signup"]["success_rate"], 0.0)
+
     def test_minor_flag_needs_two_of_three(self):
         step = {"n": 1, "action": "click", "confusion": "What is 'Workspace'?"}
         runs = [trun(1, True, steps=[step]), trun(2, True), trun(3, True)]
@@ -118,10 +127,21 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(m["severity"], "major")
         self.assertEqual(m["evidence_status"], "verified")
         self.assertEqual(set(m["flags"]), {"HESITATION", "UNCLEAR_LABEL"})
-        self.assertEqual(sorted(m["merged_from"]), ["PXD-001", "PXD-002"])
+        self.assertEqual(sorted(m["merged_from"]), ["synthetic-user:PXD-001", "ui-quality-auditor:PXD-002"])
         self.assertEqual([f["finding_id"] for f in out], ["PXD-001", "PXD-002"])
         for f in out:
             self.assertEqual(validate_named(f, "finding"), [])
+
+    def test_human_title_wins_and_origins_dedupe(self):
+        auto = finding(finding_id="PXD-001", title="Hesitation on task 'add'", root_cause_cluster="c1", severity="minor")
+        auto2 = finding(finding_id="PXD-001", title="Wrong Turn on task 'add'", root_cause_cluster="c1", flags=["WRONG_TURN"])
+        human = finding(finding_id="PXD-105", title="Add action hidden behind an unlabelled icon", root_cause_cluster="c1",
+                        source_agent="ui-quality-auditor", severity="critical", proposed_after="Visible + Add button")
+        out = merge.merge([auto, auto2, human])
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["title"], "Add action hidden behind an unlabelled icon")
+        self.assertEqual(out[0]["proposed_after"], "Visible + Add button")
+        self.assertEqual(out[0]["merged_from"], ["synthetic-user:PXD-001", "ui-quality-auditor:PXD-105"])
 
     def test_cluster_beats_where_and_positive_never_merges(self):
         a = finding(finding_id="PXD-001", where="/a", root_cause_cluster="value-before-signup", flags=["ONBOARDING_FRICTION"], category="CX")
@@ -155,6 +175,16 @@ class ScoreTests(unittest.TestCase):
         st, _ = score.release_gate([finding(flags=["FALSE_SUCCESS"], severity="critical", status="verified-fixed")], r)
         self.assertEqual(st, "pass")
 
+    def test_unverified_blocker_does_not_block(self):
+        r = score.weighted_score(self.ev(product_value=80, ux=80, cx=80, ui=80, accessibility=80, resilience=80))
+        cand = finding(flags=["ACCESSIBILITY_FAILURE"], category="QA", severity="critical", evidence_status="unverified", status="unverified")
+        st, why = score.release_gate([cand], r)
+        self.assertEqual(st, "conditional")
+        self.assertIn("unverified potential blocker", why[0])
+        st, why = score.release_gate([cand, finding(finding_id="PXD-002", flags=["FALSE_SUCCESS"], severity="critical")], r)
+        self.assertEqual(st, "blocked")
+        self.assertTrue(any(w.startswith("to verify") for w in why))
+
     def test_gate_conditional_and_insufficient(self):
         self.assertEqual(score.release_gate([], None)[0], "insufficient-evidence")
         self.assertEqual(score.release_gate([], score.weighted_score(self.ev(ux=90)))[0], "conditional")
@@ -172,16 +202,37 @@ class RegressionTests(unittest.TestCase):
                 finding(finding_id="PXD-003", where="/home", kind="positive", flags=["POSITIVE"], preserve=True, severity="polish")]
         cand = [finding(finding_id="PXD-001", where="/home", flags=["HESITATION"]),
                 finding(finding_id="PXD-002", where="/pay", flags=["FUNCTIONAL_REGRESSION"], category="QA", severity="blocker")]
-        d = regression.diff(base, cand)
+        ctx = {"measurement_files": set(), "tasks": {"signup"}}
+        d = regression.diff(base, cand, ctx, retested_ids=["PXD-003"])
         self.assertEqual([x["finding_id"] for x in d["fixed"]], ["PXD-001"])
         self.assertEqual(len(d["persisting"]), 1)
         self.assertEqual(d["regressions"][0]["finding_id"], "PXD-002")
         self.assertEqual(len(d["lost_preserved_positives"]), 1)
         self.assertEqual(d["verdict"], "regressed")
 
-    def test_improved(self):
-        d = regression.diff([finding(where="/a")], [])
+    def test_absent_but_not_retested_is_not_fixed(self):
+        # regression for the dogfood bug: findings missing from a narrower re-test were called "fixed"
+        meas = finding(finding_id="PXD-001", where="http://127.0.0.1:8765/a", category="QA", flags=["RESPONSIVE_BREAK"],
+                       evidence_basis=["measurement"], measurement_refs=["measurements/render-states.jsonl#overflow"])
+        synth = finding(finding_id="PXD-002", task_id="add", evidence_basis=["observed-behaviour", "synthetic-opinion"])
+        expert = finding(finding_id="PXD-003", where="/hero", category="Product", flags=["VALUE_UNCLEAR"], evidence_basis=["expert-judgement"])
+        ctx = {"measurement_files": {"uicheck-a.json"}, "tasks": set()}
+        d = regression.diff([meas, synth, expert], [], ctx)
+        self.assertEqual(d["fixed"], [])
+        self.assertEqual(len(d["not_retested"]), 3)
+        self.assertEqual(d["verdict"], "no-change")
+        ctx["measurement_files"].add("render-states.jsonl")
+        ctx["tasks"].add("add")
+        d = regression.diff([meas, synth, expert], [], ctx, retested_ids=["PXD-003"])
+        self.assertEqual(len(d["fixed"]), 3)
         self.assertEqual(d["verdict"], "improved")
+
+    def test_host_port_does_not_break_matching(self):
+        a = finding(where="http://127.0.0.1:8765/signup.html", category="QA", flags=["ACCESSIBILITY_FAILURE"])
+        b = finding(where="http://127.0.0.1:8766/signup.html", category="QA", flags=["ACCESSIBILITY_FAILURE"])
+        d = regression.diff([a], [b], {"measurement_files": set(), "tasks": set()})
+        self.assertEqual(len(d["persisting"]), 1)
+        self.assertEqual(d["new"], [])
 
 
 class MemoryCalibrateAdapterTests(unittest.TestCase):
@@ -214,6 +265,13 @@ class MemoryCalibrateAdapterTests(unittest.TestCase):
         for f in out:
             self.assertEqual(validate_named(f, "finding"), [], f)
         self.assertTrue(keys)
+
+    def test_uicheck_same_item_across_widths_counts_once(self):
+        item = {"sel": "a.muted", "ratio": 1.9}
+        res = {"page": "p", "viewports": {w: {"overflow": {"overflow_px": 0, "viewport": int(w)}, "contrast": [item]} for w in ("360", "768", "1280")}}
+        out = adapters.from_uicheck(res, RUN, "m.json")
+        self.assertIn("1 candidate(s)", out[0]["title"])
+        self.assertIn("360,768,1280", out[0]["actual_outcome"])
 
     def test_android_adapter(self):
         res = {"screen": "Home", "screenshot": "screenshots/before/home.png",

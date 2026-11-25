@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account · Dailybit</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="brand">Dailybit</span></header>
+<main>
+  <h2>Create your account</h2>
+  <p class="muted">All fields are required to personalise your experience.</p>
+  <form id="f" novalidate>
+    <label for="email">Email</label><input id="email" type="email">
+    <label for="pw">Password</label><input id="pw" type="password">
+    <label for="phone">Mobile phone</label><input id="phone">
+    <label for="dob">Date of birth</label><input id="dob" placeholder="YYYY-MM-DD">
+    <div id="err" class="error" role="alert"></div>
+    <p><button class="btn" type="submit">Continue</button></p>
+  </form>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('email').value.trim();
+  var pw = document.getElementById('pw').value;
+  var phone = document.getElementById('phone').value.replace(/[\s-]/g, '');
+  var dob = document.getElementById('dob').value.trim();
+  var err = document.getElementById('err');
+  if (!email || !pw || !phone || !dob) { err.textContent = 'ERR_400'; return; }
+  if (!/^\+?\d{9,15}$/.test(phone) || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) { err.textContent = 'ERR_422 validation_failed'; return; }
+  sessionStorage.setItem('user', email);
+  location.href = 'app.html';
+});
+</script>
+</body></html>

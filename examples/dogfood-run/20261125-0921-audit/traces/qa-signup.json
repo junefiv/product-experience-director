@@ -1,0 +1,12 @@
+{
+  "brief_test_data": {
+    "url": "http://127.0.0.1:8765/signup.html",
+    "error": "ERR_422 validation_failed"
+  },
+  "empty_phone": {
+    "error": "ERR_400"
+  },
+  "ten_digit_phone": {
+    "url": "http://127.0.0.1:8765/app.html"
+  }
+}

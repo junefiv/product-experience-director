@@ -79,8 +79,8 @@ def aggregate(runs, scenarios, run_id, start_id=1):
                     continue
                 flag_runs[flag].append((r, sev, detail))
         for flag, hits in sorted(flag_runs.items()):
-            run_numbers = sorted({h[0]["run"] for h in hits})
-            k = len(run_numbers)
+            # a run is identified by persona + run number (every persona's first run is run 1)
+            k = len({(h[0].get("persona_id"), h[0]["run"]) for h in hits})
             severities = [h[1] for h in hits]
             sev = "critical" if "critical" in severities else ("major" if "major" in severities else "minor")
             threshold = 2 if n == 3 else max(1, -(-int(n * 4) // 10))  # ceil(0.4 n)
