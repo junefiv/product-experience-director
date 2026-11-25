@@ -2,11 +2,21 @@
   "mcpServers": {
     "browser": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@0.0.86", "--isolated", "--viewport-size", "390x844"]
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--isolated",
+        "--viewport-size",
+        "390x844",
+        "--output-dir",
+        ".pxd/browser-output"
+      ]
     },
     "android": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/runners/android/adb_mcp.js"]
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runners/android/adb_mcp.js"
+      ]
     }
   }
 }
