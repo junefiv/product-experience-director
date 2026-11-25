@@ -1,0 +1,10 @@
+{
+  "name": "pxd",
+  "version": "3.0.0",
+  "description": "Product Experience Director: an AI product team (strategist, UX planner, persona researcher, blind synthetic users, CX analyst, design strategist, product designer, UI auditor, evidence QA, implementer) that audits web and Android apps, designs rendered A/B/C prototypes, and runs a branch-isolated improve-and-retest loop with evidence-linked findings.",
+  "author": { "name": "junefiv", "url": "https://github.com/junefiv" },
+  "homepage": "https://github.com/junefiv/product-experience-director",
+  "repository": "https://github.com/junefiv/product-experience-director",
+  "license": "MIT",
+  "keywords": ["ux", "ui", "cx", "product", "usability", "persona", "synthetic-users", "design-review", "accessibility", "android", "playwright"]
+}

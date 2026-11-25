@@ -1,0 +1,14 @@
+{
+  "name": "product-experience-director",
+  "owner": { "name": "junefiv", "url": "https://github.com/junefiv" },
+  "description": "PXD: AI product experience team for Claude Code.",
+  "plugins": [
+    {
+      "name": "pxd",
+      "source": "./",
+      "description": "Audit, research, design and improve web and Android products with blind synthetic users, measured UI checks and evidence-linked findings.",
+      "version": "3.0.0",
+      "author": { "name": "junefiv" }
+    }
+  ]
+}

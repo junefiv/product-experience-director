@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PXD Persona",
+  "description": "A synthetic persona. Behavioural limits (patience, retries, give-up conditions) are mandatory so the synthetic user can fail like a real person would.",
+  "type": "object",
+  "required": ["persona_id", "version", "name", "basis", "goal", "context", "digital_literacy", "patience", "max_retries", "step_budget", "give_up_when"],
+  "additionalProperties": false,
+  "properties": {
+    "persona_id": {"type": "string", "pattern": "^P-[a-z0-9-]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string"},
+    "basis": {"type": "string", "enum": ["hypothesis", "real-user-data", "mixed"], "description": "hypothesis unless calibrated against real analytics or research"},
+    "demographics": {"type": "string"},
+    "goal": {"type": "string", "description": "The job to be done in the persona's own words"},
+    "expected_outcome": {"type": "string"},
+    "context": {"type": "string", "description": "Where and how they use it: one hand, commuting, cooking..."},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "digital_literacy": {"type": "integer", "minimum": 1, "maximum": 5},
+    "current_alternative": {"type": "string", "description": "What they use today instead (competitor or workaround)"},
+    "trust_disposition": {"type": "string", "enum": ["trusting", "neutral", "sceptical"]},
+    "price_sensitivity": {"type": "string", "enum": ["low", "medium", "high"]},
+    "exploration_style": {"type": "string", "enum": ["methodical", "skimmer", "explorer", "goal-only"]},
+    "patience": {"type": "integer", "minimum": 1, "maximum": 5},
+    "max_retries": {"type": "integer", "minimum": 0, "maximum": 5},
+    "step_budget": {"type": "integer", "minimum": 3, "maximum": 60},
+    "give_up_when": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "return_trigger": {"type": "string", "description": "What would bring them back tomorrow"},
+    "state": {"type": "string", "enum": ["new-user", "returning-user"], "default": "new-user"}
+  }
+}

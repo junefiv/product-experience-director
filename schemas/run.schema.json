@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PXD Run manifest",
+  "type": "object",
+  "required": ["run_id", "mode", "depth", "started_at", "target", "platform", "agents", "unverified_scope"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$"},
+    "mode": {"type": "string", "enum": ["discover", "persona", "simulate", "benchmark", "ux", "cx", "ui", "plan", "design", "compare", "audit", "improve", "regression", "full"]},
+    "depth": {"type": "string", "enum": ["quick", "standard", "deep"]},
+    "started_at": {"type": "string"},
+    "finished_at": {"type": ["string", "null"]},
+    "target": {"type": "string"},
+    "platform": {"type": "string", "enum": ["web", "android", "static-html", "screenshots"]},
+    "service_version": {"type": ["string", "null"]},
+    "git_commit": {"type": ["string", "null"]},
+    "device": {"type": ["string", "null"]},
+    "account_state": {"type": ["string", "null"]},
+    "agents": {"type": "array", "items": {"type": "string"}},
+    "budget": {"type": "object", "properties": {"max_agents": {"type": "integer"}, "max_steps_per_run": {"type": "integer"}, "max_iterations": {"type": "integer"}}},
+    "baseline_run_id": {"type": ["string", "null"]},
+    "unverified_scope": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

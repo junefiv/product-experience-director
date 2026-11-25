@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "locked_at": "2026-11-25",
+  "upstreams": {
+    "user-simulation": {"repo": "https://github.com/PabloManzoni/user-simulation", "commit": "df3d381c943bd76e1c60fd3325b64020c237e182", "license": "MIT", "use": "method", "copied_files": []},
+    "ux-stranger": {"repo": "https://github.com/BigDaveP/ux-stranger", "commit": "f65e23fa093ad02dd23d81f3fa579f3fd3404c92", "license": "MIT", "use": "method+adapted", "copied_files": [], "adapted": ["references/flag-rules.md -> scripts/pxdlib/flags.py", "agents/ux-tester.md -> agents/synthetic-user.md (rewritten)"]},
+    "tardigrade": {"repo": "https://github.com/noemit/tardigrade", "commit": "9f46c0663a9d5b28cfabe0f71e74a516b60d85f7", "license": "MIT", "use": "method (evidence-backed finding cards); app not bundled", "copied_files": []},
+    "ui-ux-pro-max-skill": {"repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "commit": "8db36338810d0942567b97ce439affd1619fcf31", "license": "MIT", "use": "vendored", "copied_files": ["src/ui-ux-pro-max/data/** -> vendor/ui-ux-pro-max/data/", "src/ui-ux-pro-max/scripts/{core,design_system,reasoning_contract,search,preview}.py -> vendor/ui-ux-pro-max/scripts/"]},
+    "design-review": {"repo": "https://github.com/humbleteam/design-review", "commit": "e605f4d1d7bf4c294d277c85736d2bd344c5b5b6", "license": "MIT", "use": "method (0-4 bands, Before/After/Why, max 6 issues, comparison mode)", "copied_files": []},
+    "ui-ux-audit-skill": {"repo": "https://github.com/EnchStyle/ui-ux-audit-skill", "commit": "6a999258db76bd0fbc3db90fd40a8935e750d43f", "license": "MIT", "use": "vendored+method", "copied_files": ["ui-ux-audit/scripts/uicheck.py -> vendor/ui-ux-audit/uicheck.py"]},
+    "autonboard": {"repo": "https://github.com/productlayers/autonboard", "commit": "63b820bd6f43c65d585ad4b40b3cbab9e8d93b5e", "license": "NONE (all rights reserved)", "use": "ideas only, reimplemented in PXD's own words; no code or prompt text copied", "copied_files": []}
+  }
+}

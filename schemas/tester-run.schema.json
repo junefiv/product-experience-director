@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PXD Synthetic-user run report",
+  "description": "What the blind synthetic-user returns. verified_success is added afterwards by the director/evidence analyst, never by the tester.",
+  "type": "object",
+  "required": ["task_id", "persona_id", "run", "claimed_success", "stop_reason", "steps_taken", "steps"],
+  "additionalProperties": true,
+  "properties": {
+    "task_id": {"type": "string"},
+    "persona_id": {"type": "string"},
+    "run": {"type": "integer", "minimum": 1},
+    "claimed_success": {"type": "boolean"},
+    "verified_success": {"type": ["boolean", "null"]},
+    "confirmation_seen": {"type": "boolean"},
+    "stop_reason": {"type": "string", "enum": ["done", "stuck", "gave-up", "budget", "broken"]},
+    "steps_taken": {"type": "integer", "minimum": 0},
+    "optimal_steps": {"type": "integer", "minimum": 1},
+    "where_i_expected_it": {"type": ["string", "null"]},
+    "overall_ease": {"type": "integer", "minimum": 1, "maximum": 5},
+    "emotion_end": {"type": "string"},
+    "would_return": {"type": ["boolean", "null"]},
+    "value_understood": {"type": ["string", "null"]},
+    "steps": {"type": "array", "items": {
+      "type": "object",
+      "required": ["n", "action"],
+      "properties": {
+        "n": {"type": "integer"},
+        "screen": {"type": "string"},
+        "action": {"type": "string"},
+        "expectation": {"type": "string"},
+        "matched_expectation": {"type": "boolean"},
+        "hesitation": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"type": "integer", "minimum": 1, "maximum": 5},
+        "confusion": {"type": ["string", "null"]},
+        "error_seen": {"type": ["string", "null"]},
+        "knew_how_to_fix": {"type": ["boolean", "null"]},
+        "backtrack": {"type": "boolean"},
+        "screenshot": {"type": "string"},
+        "think_aloud": {"type": "string"},
+        "emotion": {"type": "string"}
+      }
+    }}
+  }
+}

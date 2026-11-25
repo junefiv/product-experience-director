@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PXD Evaluation",
+  "description": "Per-area scores with rationale. Upstream native scores (ui-ux-audit /100, design-review /4) are stored separately and never averaged into the PXD score.",
+  "type": "object",
+  "required": ["run_id", "areas"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {"type": "string"},
+    "areas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "product_value": {"$ref": "#/$defs/area"},
+        "ux": {"$ref": "#/$defs/area"},
+        "cx": {"$ref": "#/$defs/area"},
+        "ui": {"$ref": "#/$defs/area"},
+        "accessibility": {"$ref": "#/$defs/area"},
+        "resilience": {"$ref": "#/$defs/area"}
+      }
+    },
+    "native_scores": {
+      "type": "object",
+      "properties": {
+        "ui_ux_audit_100": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "design_review_4": {"type": ["number", "null"], "minimum": 0, "maximum": 4}
+      }
+    }
+  },
+  "$defs": {
+    "area": {
+      "type": "object",
+      "required": ["score", "rationale", "evidence_status"],
+      "additionalProperties": false,
+      "properties": {
+        "score": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "null = not evaluated in this run"},
+        "rationale": {"type": "string", "minLength": 10},
+        "finding_refs": {"type": "array", "items": {"type": "string"}},
+        "evidence_status": {"type": "string", "enum": ["verified", "observed", "hypothesis", "unverified"]}
+      }
+    }
+  }
+}
