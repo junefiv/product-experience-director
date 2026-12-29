@@ -4,7 +4,7 @@ Run: `examples/dogfood-run/20261125-0921-audit/` (copied from `.pxd/runs/` so it
 Date: 2026-11-25. Target: `examples/seeded-demo` served on `http://127.0.0.1:8765/`.
 
 ## Why the demo, not a real Android app
-No Android device was connected (`adb devices` listed none), so the Android path could not be exercised end to end. The adb MCP server and `android_audit.py` were tested with the protocol test and an offline uiautomator fixture only.
+No Android device was connected (`adb devices` listed none), so the Android path could not be exercised end to end. The adb MCP server and `android_audit.py` were tested with the protocol test and an offline uiautomator fixture only. A real phone was tested later, for 3.0.1; see `docs/FINAL_REPORT.md`.
 
 ## How the run was executed (and what that means)
 - The plugin was installed and validated in an isolated Claude Code config (see the final report), but **this build session itself did not have the plugin's agents or MCP servers loaded**. The director steps were therefore performed by hand following `skills/pxd/SKILL.md` and `workflows/audit.md`, with the real PXD CLI (`init-run`, `flags`, `adapt-uicheck`, `merge`, `verify-evidence`, `validate`, `score`, `backlog`, `report`, `memory`).
