@@ -2,6 +2,10 @@
 
 **English** · [한국어](#한국어)
 
+![PXD demo: AI testers try a habit app and give up at the landing page and sign-up, the evidence check catches a false "Saved" message, and the report blocks the release](docs/assets/demo.gif)
+
+*Recorded results from the demo app in `examples/seeded-demo`, which has planted defects. How the run was done, including its limits: [docs/DOGFOOD.md](docs/DOGFOOD.md).*
+
 PXD is a Claude Code plugin that runs a small AI product team over your web or Android app. A product strategist, a UX planner, a persona researcher, **blind synthetic users**, a CX/growth analyst, a design strategist, a product designer, a UI quality auditor, an evidence/QA analyst and an implementation agent audit the product. They design rendered A/B/C prototypes, change the code on an isolated branch, and re-test it. Every finding is tied to evidence on disk: screenshots, measurements, tester logs. Anything not checked is reported as not verified.
 
 The skill, agents and workflow were written for this project, together with Claude. The design data, design search and web page measurement come from open source, and the testing methods build on earlier projects. See [What is original and what is not](#what-is-original-and-what-is-not).
@@ -114,6 +118,8 @@ See `docs/DOGFOOD.md` for an end-to-end run on the seeded-defect demo (`examples
 ---
 
 ## 한국어
+
+*맨 위 영상은 결함을 일부러 심은 데모 앱(`examples/seeded-demo`)의 실제 검수 기록으로 만들었습니다. 진행 방식과 한계는 [docs/DOGFOOD.md](docs/DOGFOOD.md)에 있습니다.*
 
 PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 돌리는 Claude Code 플러그인입니다. 서비스 기획자(전략), UX 플래너, 페르소나 리서처, **코드를 못 보는 가상 사용자**, CX·그로스 분석가, 디자인 전략가, 프로덕트 디자이너, UI 품질 검수자, 증거·QA 분석가, 구현 에이전트가 함께 일합니다. 서비스를 검수하고, 실제로 렌더링되는 A/B/C 프로토타입을 만들고, 별도 브랜치에서 코드를 고친 뒤 다시 테스트합니다. 모든 문제는 디스크에 남은 증거(스크린샷, 측정값, 테스트 기록)와 연결되고, 확인하지 못한 것은 "미검증"으로 표시됩니다.
 
