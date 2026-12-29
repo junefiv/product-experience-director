@@ -19,7 +19,7 @@ Repository: `C:\product-experience-director` (local git, branch `main`, not push
 ## Implemented, not exercised end to end
 
 - **Running `/pxd` inside Claude Code with the plugin loaded.** This build session could not load plugin agents or MCP servers. In the dogfood, synthetic users were general-purpose subagents limited by instruction to the built-in browser, not by the `tools:` frontmatter. Untested so far: `pxd:synthetic-user` really cannot call Read/Bash, the `mcp__plugin_pxd_browser__*` / `mcp__plugin_pxd_android__*` tool names resolve as written, and bare `/pxd` works without `/pxd:pxd`. **First thing to try after install:** `/pxd audit http://127.0.0.1:8765/ --depth quick` against `examples/seeded-demo`.
-- **Android path on a device.** No device was connected. The adb MCP server, `android_audit.py` (offline fixture only) and the Android adapter are tested without a device. `alt-any-skip` was not touched.
+- **Android path on a device.** No device was connected. The adb MCP server, `android_audit.py` (offline fixture only) and the Android adapter are tested without a device.
 - **V2 modes `discover`, `benchmark`, `cx`, `plan`, `design`, `compare`.** Agents, workflows and templates exist, and `render.py` (prototype capture) works, but no A/B/C prototype set was produced or re-tested with synthetic users.
 - **V3 `improve` loop with the implementation-agent on a branch.** It was not run: the regression check used fixes applied by hand to a scratch copy. `full` was not run. The memory CLI was used in the dogfood. `calibrate` is covered only by unit tests: no real GA4, PostHog or Clarity export was used.
 - **Playwright MCP `--output-dir`.** How screenshot paths resolve relative to the project was not observed.

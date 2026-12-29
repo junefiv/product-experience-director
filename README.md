@@ -4,7 +4,7 @@
 
 PXD is a Claude Code plugin that runs a small AI product team over your web or Android app. A product strategist, a UX planner, a persona researcher, **blind synthetic users**, a CX/growth analyst, a design strategist, a product designer, a UI quality auditor, an evidence/QA analyst and an implementation agent audit the product. They design rendered A/B/C prototypes, change the code on an isolated branch, and re-test it. Every finding is tied to evidence on disk: screenshots, measurements, tester logs. Anything not checked is reported as not verified.
 
-It combines the methods of seven open-source projects. Six are MIT (credited in `THIRD_PARTY_NOTICES.md`, commits pinned in `upstream-lock.json`). One has no license, so its ideas were re-implemented without copying anything.
+The skill, agents and workflow were written for this project, together with Claude. The design data, design search and web page measurement come from open source, and the testing methods build on earlier projects. See [What is original and what is not](#what-is-original-and-what-is-not).
 
 ## Install
 
@@ -73,6 +73,35 @@ Depth: `quick` (3 personas, 1 run each), `standard` (4-5 personas, 3 runs on cor
 
 Analytics calibration (V3): export a funnel from GA4, PostHog or Clarity as `step,users` CSV/JSON (see `docs/analytics-calibration.md`). Then run `pxd.py calibrate --real funnel.csv --synthetic synthetic.json`.
 
+## What is original and what is not
+
+Lines in this repository, without docs and examples:
+
+| Part | Written here | Vendored, unmodified | Written here |
+|---|---:|---:|---:|
+| Skill, workflows and agent prompts | 858 | 0 | 100% |
+| Code, including tests | 2,252 | 4,389 | 34% |
+| JSON schemas | 222 | 0 | 100% |
+| **Total** | **3,332** | **4,389** | **43%** |
+
+`vendor/` also holds about 58,900 lines of design data (CSV and JSON) from ui-ux-pro-max-skill. "Written here" means new text and code, written together with Claude. It does not mean every idea is new.
+
+**Added by PXD:** the Android audit runner and MCP server, the evidence check that downgrades findings without files, merging findings across agents, the score and release gate, regression that separates *fixed* from *not re-tested*, and the 14 modes that connect them.
+
+**Taken from other projects:**
+
+| Project | What PXD uses |
+|---|---|
+| [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design data and search code, vendored |
+| [ui-ux-audit-skill](https://github.com/EnchStyle/ui-ux-audit-skill) | Web measurement script, vendored; the 16-category sweep |
+| [ux-stranger](https://github.com/BigDaveP/ux-stranger) | The blind tester with screen-only tools; flag rules and thresholds in `scripts/pxdlib/flags.py` |
+| [user-simulation](https://github.com/PabloManzoni/user-simulation) | Per-screen persona reactions and heuristics |
+| [tardigrade](https://github.com/noemit/tardigrade) | Evidence-backed finding cards |
+| [design-review](https://github.com/humbleteam/design-review) | 0-4 score bands and Before / After / Why |
+| [autonboard](https://github.com/productlayers/autonboard) | General ideas only. It has no license, so nothing was copied |
+
+The first six are MIT. Details are in `THIRD_PARTY_NOTICES.md`, and exact commits are in `upstream-lock.json`.
+
 ## Development
 
 ```text
@@ -88,7 +117,7 @@ See `docs/DOGFOOD.md` for an end-to-end run on the seeded-defect demo (`examples
 
 PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 돌리는 Claude Code 플러그인입니다. 서비스 기획자(전략), UX 플래너, 페르소나 리서처, **코드를 못 보는 가상 사용자**, CX·그로스 분석가, 디자인 전략가, 프로덕트 디자이너, UI 품질 검수자, 증거·QA 분석가, 구현 에이전트가 함께 일합니다. 서비스를 검수하고, 실제로 렌더링되는 A/B/C 프로토타입을 만들고, 별도 브랜치에서 코드를 고친 뒤 다시 테스트합니다. 모든 문제는 디스크에 남은 증거(스크린샷, 측정값, 테스트 기록)와 연결되고, 확인하지 못한 것은 "미검증"으로 표시됩니다.
 
-7개 오픈소스의 방법론을 합쳤습니다. MIT 6개는 `THIRD_PARTY_NOTICES.md`에 출처를 밝히고 `upstream-lock.json`에 커밋을 고정했습니다. 라이선스가 없는 1개(autonboard)는 아무것도 복사하지 않고 개념만 새로 구현했습니다.
+스킬, 에이전트, 전체 작업 흐름은 이 프로젝트에서 Claude와 함께 새로 썼습니다. 디자인 데이터와 검색, 웹 화면 측정은 오픈소스를 가져다 썼고, 테스트 방법은 앞선 프로젝트들을 바탕으로 했습니다. 자세한 내용은 [직접 만든 것과 가져온 것](#직접-만든-것과-가져온-것)에 있습니다.
 
 ### 설치
 
@@ -114,7 +143,7 @@ PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 
 
 ```text
 /pxd audit http://localhost:3000 --depth quick
-/pxd simulate android:com.altheniskip.app
+/pxd simulate android:com.example.app
 /pxd improve --depth standard
 ```
 
@@ -149,6 +178,26 @@ PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 
 - **정직한 점수:** 평가하지 않은 영역이 있으면 "부분 점수"로 표시합니다. 원본 점수(/100, 0~4)는 섞지 않습니다. FALSE_SUCCESS나 치명적인 접근성 문제가 있으면 점수와 관계없이 출시를 막습니다.
 - **회귀를 추측하지 않음:** 재검수에서 증거를 다시 확인한 문제만 "고쳐짐"으로 셉니다.
 - **잘된 점 보존:** 잘 작동하는 요소를 기록하고, 개선 과정에서 건드리지 않게 지킵니다.
+
+### 직접 만든 것과 가져온 것
+
+문서와 예제를 뺀 줄 수입니다.
+
+| 구분 | 직접 만든 것 | 그대로 가져온 것 | 직접 만든 비율 |
+|---|---:|---:|---:|
+| 스킬·워크플로·에이전트 프롬프트 | 858 | 0 | 100% |
+| 코드(테스트 포함) | 2,252 | 4,389 | 34% |
+| JSON 스키마 | 222 | 0 | 100% |
+| **합계** | **3,332** | **4,389** | **43%** |
+
+이와 별도로 `vendor/`에는 ui-ux-pro-max-skill의 디자인 데이터(CSV·JSON)가 약 58,900줄 있습니다. "직접 만든 것"은 Claude와 함께 새로 쓴 글과 코드를 뜻하며, 모든 아이디어가 독창적이라는 뜻은 아닙니다.
+
+- **PXD가 더한 것:** 안드로이드 점검 도구와 MCP 서버, 증거 파일이 없는 문제를 낮추는 검사, 여러 에이전트의 결과 병합, 점수와 출시 판정, "고쳐짐"과 "미재검증"을 구분하는 재검사, 이를 잇는 14개 모드
+- **그대로 가져온 것:** `ui-ux-pro-max-skill`의 디자인 데이터·검색 코드, `ui-ux-audit-skill`의 웹 화면 측정 스크립트
+- **방법을 따온 것:** `ux-stranger`(화면만 보는 테스터, `flags.py`의 판정 규칙과 기준값), `user-simulation`(화면별 페르소나 반응), `tardigrade`(증거가 붙은 문제 카드), `design-review`(0~4점 평가), `ui-ux-audit-skill`(16개 영역 점검)
+- **개념만 참고한 것:** `autonboard`. 라이선스가 없어 아무것도 복사하지 않았습니다.
+
+나머지 6개는 MIT 라이선스입니다. 링크와 세부 출처는 `THIRD_PARTY_NOTICES.md`에, 정확한 커밋은 `upstream-lock.json`에 있습니다.
 
 ### 실제 검증 기록
 

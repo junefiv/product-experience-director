@@ -3,7 +3,7 @@
 Run: `examples/dogfood-run/20261125-0921-audit/` (copied from `.pxd/runs/` so it can be read in the repo).
 Date: 2026-11-25. Target: `examples/seeded-demo` served on `http://127.0.0.1:8765/`.
 
-## Why the demo, not alt-any-skip
+## Why the demo, not a real Android app
 No Android device was connected (`adb devices` listed none), so the Android path could not be exercised end to end. The adb MCP server and `android_audit.py` were tested with the protocol test and an offline uiautomator fixture only.
 
 ## How the run was executed (and what that means)

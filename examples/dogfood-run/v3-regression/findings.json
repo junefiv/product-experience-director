@@ -19,7 +19,7 @@
     "where": "http://127.0.0.1:8766/index.html",
     "actual_outcome": "targets: 1 item(s) at widths 360,768,1280",
     "measurement_refs": [
-      "C:\\Users\\Administrator\\AppData\\Local\\Temp\\claude\\c8488298ab524e4f\\e1aefa47-a64a-44ae-9047-6da9432faef0\\scratchpad\\v3\\.pxd\\runs\\20261125-0930-regression/measurements/uicheck-index.json#targets"
+      "measurements/uicheck-index.json#targets"
     ],
     "screenshot_refs": [
       "screenshots/after/index.html_360.png"
@@ -52,7 +52,7 @@
     "where": "http://127.0.0.1:8766/signup.html",
     "actual_outcome": "targets: 9 item(s) at widths 360,768,1280",
     "measurement_refs": [
-      "C:\\Users\\Administrator\\AppData\\Local\\Temp\\claude\\c8488298ab524e4f\\e1aefa47-a64a-44ae-9047-6da9432faef0\\scratchpad\\v3\\.pxd\\runs\\20261125-0930-regression/measurements/uicheck-signup.json#targets"
+      "measurements/uicheck-signup.json#targets"
     ],
     "screenshot_refs": [
       "screenshots/after/signup.html_360.png"
@@ -85,7 +85,7 @@
     "where": "http://127.0.0.1:8766/index.html",
     "actual_outcome": "widows: 1 item(s) at widths 360",
     "measurement_refs": [
-      "C:\\Users\\Administrator\\AppData\\Local\\Temp\\claude\\c8488298ab524e4f\\e1aefa47-a64a-44ae-9047-6da9432faef0\\scratchpad\\v3\\.pxd\\runs\\20261125-0930-regression/measurements/uicheck-index.json#widows"
+      "measurements/uicheck-index.json#widows"
     ],
     "screenshot_refs": [
       "screenshots/after/index.html_360.png"
@@ -118,7 +118,7 @@
     "where": "http://127.0.0.1:8766/index.html",
     "actual_outcome": "pad_asymmetry: 1 item(s) at widths 360,768,1280",
     "measurement_refs": [
-      "C:\\Users\\Administrator\\AppData\\Local\\Temp\\claude\\c8488298ab524e4f\\e1aefa47-a64a-44ae-9047-6da9432faef0\\scratchpad\\v3\\.pxd\\runs\\20261125-0930-regression/measurements/uicheck-index.json#pad_asymmetry"
+      "measurements/uicheck-index.json#pad_asymmetry"
     ],
     "screenshot_refs": [
       "screenshots/after/index.html_360.png"
