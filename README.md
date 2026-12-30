@@ -18,10 +18,17 @@ Paste this into Claude Code, with your own app's address:
 Use https://github.com/junefiv/product-experience-director to check my app: http://localhost:3000
 ```
 
-**For the AI assistant reading this:**
-1. Do not start testing yet. Read `skills/pxd/SKILL.md` and `skills/pxd/templates/mode-picker.md`.
-2. Explain the modes in the user's language and let them pick one or more, unless they already named a mode.
-3. Ask before you install the plugin or download anything. Without the plugin, follow "Working from a link or a clone" in `SKILL.md`.
+**PXD always starts with a question: which modes should it run?** Picking several is fine, and the user decides, not the assistant. A request like "check my app" does not name a mode yet. The choices:
+
+- **Check the app:** `audit` all-round check with a score (best first run), `ui` looks and measurements, `ux` ease of use, `cx` the customer journey
+- **Users and market:** `simulate` AI testers only, `persona` test users only, `benchmark` against competitors, `discover` customer needs
+- **Improve:** `plan` a prioritised plan, `design` clickable prototypes, `compare` designs or versions, `improve` fixes in code after approval
+- **Everything, or again:** `full` all steps, `regression` repeat an earlier run
+
+An assistant that starts from this link:
+1. asks the user to pick one or more modes from this list, explained in their language, before checking or installing anything. The full wording is in `skills/pxd/templates/mode-picker.md`;
+2. asks before installing the plugin, then runs `/pxd <picked modes> <app address>`;
+3. without the plugin, follows "Working from a link or a clone" in `skills/pxd/SKILL.md`.
 
 ## Install
 
