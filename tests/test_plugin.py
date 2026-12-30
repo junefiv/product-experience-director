@@ -77,6 +77,33 @@ class SkillTests(unittest.TestCase):
             self.assertIn(f"`{m}`", body, m)
             self.assertTrue((ROOT / "skills/pxd/workflows" / f"{m}.md").exists(), m)
 
+    def test_mode_picker_offers_every_mode_once(self):
+        text = (ROOT / "skills/pxd/templates/mode-picker.md").read_text(encoding="utf-8")
+        groups, current = [], None
+        for line in text.splitlines():
+            m = re.match(r"^\| (\*\*\d\..*?\*\* \((.+?)\))? ?\| `([a-z]+)` \| (.+) \|$", line)
+            if not m:
+                continue
+            if m.group(1):
+                current = []
+                groups.append(current)
+                self.assertLessEqual(len(m.group(2)), 12, "AskUserQuestion header limit")
+            current.append(m.group(3))
+        self.assertLessEqual(len(groups), 4)            # AskUserQuestion: at most 4 questions ...
+        for g in groups:
+            self.assertTrue(2 <= len(g) <= 4, g)        # ... with 2-4 options each
+        self.assertEqual(sorted(sum(groups, [])), sorted(MODES))
+        self.assertIn("multiSelect: true", text)
+        body = (ROOT / "skills/pxd/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("templates/mode-picker.md", body)
+        self.assertNotIn("default `audit`", body)
+
+    def test_versions_match(self):
+        v = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+        market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(market["plugins"][0]["version"], v)
+        self.assertIn(f"version: '{v}'", (ROOT / "runners/android/adb_mcp.js").read_text(encoding="utf-8"))
+
     def test_referenced_files_exist(self):
         texts = [p.read_text(encoding="utf-8") for p in list((ROOT / "skills").rglob("*.md")) + list((ROOT / "agents").glob("*.md"))]
         refs = set()

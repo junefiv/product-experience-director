@@ -330,6 +330,18 @@ class CliTests(unittest.TestCase):
     def run_cli(self, *args, cwd=None):
         return subprocess.run([sys.executable, str(ROOT / "scripts" / "pxd.py"), *args], capture_output=True, text=True, cwd=cwd)
 
+    def test_init_run_with_several_modes(self):
+        with tempfile.TemporaryDirectory() as t:
+            base = ["--depth", "quick", "--target", "demo", "--platform", "web", "--root", t]
+            r = self.run_cli("init-run", "--mode", "audit, cx,audit", *base)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            m = json.loads((Path(r.stdout.strip()) / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual((m["mode"], m["modes"]), ("audit", ["audit", "cx"]))
+            self.assertTrue(m["run_id"].endswith("-audit"))
+            self.assertEqual(validate_named(m, "run"), [])
+            for bad in ("audit,nope", ","):
+                self.assertNotEqual(self.run_cli("init-run", "--mode", bad, *base).returncode, 0, bad)
+
     def test_init_validate_verify_report(self):
         with tempfile.TemporaryDirectory() as t:
             r = self.run_cli("init-run", "--mode", "audit", "--depth", "quick", "--target", "demo", "--platform", "static-html", "--root", t)

@@ -48,9 +48,21 @@ def _git(root, *args):
         return None
 
 
+MODES = ["discover", "persona", "simulate", "benchmark", "ux", "cx", "ui", "plan", "design", "compare", "audit", "improve", "regression", "full"]
+
+
+def _modes(text):
+    """'audit,cx' -> ['audit', 'cx']. The first one leads: it names the run."""
+    modes = list(dict.fromkeys(m.strip() for m in text.split(",") if m.strip()))
+    bad = [m for m in modes if m not in MODES]
+    if bad or not modes:
+        raise argparse.ArgumentTypeError(f"unknown mode {', '.join(bad) or '(empty)'}; choose from {', '.join(MODES)}")
+    return modes
+
+
 def cmd_init_run(a):
     root = Path(a.root).resolve()
-    slug = re.sub(r"[^a-z0-9-]+", "-", a.mode.lower()).strip("-")
+    slug = re.sub(r"[^a-z0-9-]+", "-", a.mode[0]).strip("-")
     run_id = dt.datetime.now().strftime("%Y%m%d-%H%M-") + slug
     run_dir = root / ".pxd" / "runs" / run_id
     i = 2
@@ -61,7 +73,7 @@ def cmd_init_run(a):
     for d in RUN_SUBDIRS:
         (run_dir / d).mkdir(parents=True, exist_ok=True)
     manifest = {
-        "run_id": run_id, "mode": a.mode, "depth": a.depth,
+        "run_id": run_id, "mode": a.mode[0], "modes": a.mode, "depth": a.depth,
         "started_at": dt.datetime.now().isoformat(timespec="seconds"), "finished_at": None,
         "target": a.target, "platform": a.platform, "service_version": a.version,
         "git_commit": _git(root, "rev-parse", "--short", "HEAD"), "device": a.device,
@@ -261,7 +273,7 @@ def cmd_report(a):
     ev_count = {}
     for f in findings:
         ev_count[f["evidence_status"]] = ev_count.get(f["evidence_status"], 0) + 1
-    L = [f"# PXD {m['mode']} report: {m['target']}", "",
+    L = [f"# PXD {' + '.join(m.get('modes') or [m['mode']])} report: {m['target']}", "",
          f"- Run: `{m['run_id']}` · depth {m['depth']} · platform {m['platform']} · commit {m.get('git_commit') or 'n/a'}",
          f"- Agents: {', '.join(m['agents']) or 'n/a'}",
          f"- Release gate: **{gate}**" + (f" ({'; '.join(reasons)})" if reasons else ""),
@@ -292,7 +304,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("init-run")
-    s.add_argument("--mode", required=True, choices=["discover", "persona", "simulate", "benchmark", "ux", "cx", "ui", "plan", "design", "compare", "audit", "improve", "regression", "full"])
+    s.add_argument("--mode", required=True, type=_modes, help="one mode, or several separated by commas, widest first")
     s.add_argument("--depth", default="standard", choices=["quick", "standard", "deep"])
     s.add_argument("--target", required=True)
     s.add_argument("--platform", required=True, choices=["web", "android", "static-html", "screenshots"])

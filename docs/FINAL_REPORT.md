@@ -1,12 +1,12 @@
 # PXD status report: what is implemented and verified
 
-First written 2026-11-25 for 3.0.0, updated 2026-12-29 for 3.0.1. Repository: <https://github.com/junefiv/product-experience-director> (public, MIT).
+First written 2026-11-25 for 3.0.0, updated 2026-12-30 for 3.1.0. Repository: <https://github.com/junefiv/product-experience-director> (public, MIT).
 
 ## Verified
 
 | Check | Result |
 |---|---|
-| Unit and structure tests (`python -m unittest discover -s tests`) | **55 pass**: schemas, flag rules, merge, score and gate, regression, memory, calibration, adapters, CLI, Android audit (offline fixture), adb MCP protocol surface, manifests, agent frontmatter, Blind Context Isolation tool lists, workflow and reference integrity, licenses, committed dogfood run validity |
+| Unit and structure tests (`python -m unittest discover -s tests`) | **58 pass**: schemas, flag rules, merge, score and gate, regression, memory, calibration, adapters, CLI, Android audit (offline fixture), adb MCP protocol surface, manifests, agent frontmatter, Blind Context Isolation tool lists, workflow and reference integrity, licenses, committed dogfood run validity |
 | Official validator `claude plugin validate .` (Claude Code CLI via npm) | **Validation passed, nothing to report**: 1 skill (`pxd:pxd`), 10 agents, 2 MCP servers |
 | `claude plugin marketplace add junefiv/product-experience-director` + `plugin install pxd@product-experience-director` | **Succeeded**, enabled. Installed from the public GitHub repository without credentials, in an isolated config dir (2026-12-29) |
 | adb MCP server | Answers initialize / tools/list / tools/call (`devices`) over stdio; exposes only 11 screen tools |

@@ -202,7 +202,7 @@ function send(msg) { process.stdout.write(JSON.stringify(msg) + '\n'); }
 function handle(req) {
   const { id, method, params } = req;
   if (method === 'initialize') {
-    return send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'pxd-android', version: '3.0.1' } } });
+    return send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'pxd-android', version: '3.1.0' } } });
   }
   if (method && method.startsWith('notifications/')) return;
   if (method === 'ping') return send({ jsonrpc: '2.0', id, result: {} });

@@ -10,6 +10,19 @@ PXD is a Claude Code plugin that runs a small AI product team over your web or A
 
 The skill, agents and workflow were written for this project, together with Claude. The design data, design search and web page measurement come from open source, and the testing methods build on earlier projects. See [What is original and what is not](#what-is-original-and-what-is-not).
 
+## Just have the link?
+
+Paste this into Claude Code, with your own app's address:
+
+```text
+Use https://github.com/junefiv/product-experience-director to check my app: http://localhost:3000
+```
+
+**For the AI assistant reading this:**
+1. Do not start testing yet. Read `skills/pxd/SKILL.md` and `skills/pxd/templates/mode-picker.md`.
+2. Explain the modes in the user's language and let them pick one or more, unless they already named a mode.
+3. Ask before you install the plugin or download anything. Without the plugin, follow "Working from a link or a clone" in `SKILL.md`.
+
 ## Install
 
 ```text
@@ -33,7 +46,14 @@ Requirements:
 ## Use
 
 ```text
+/pxd http://localhost:3000
+```
+
+Without a mode name, PXD first explains the modes and lets you pick **one or several**, then asks how thorough to be. Nothing runs until you have chosen. To skip the questions, type the modes yourself:
+
+```text
 /pxd audit http://localhost:3000 --depth quick
+/pxd ui cx http://localhost:3000 --depth quick
 /pxd simulate android:com.example.app
 /pxd improve --depth standard
 ```
@@ -83,10 +103,10 @@ Lines in this repository, without docs and examples:
 
 | Part | Written here | Vendored, unmodified | Written here |
 |---|---:|---:|---:|
-| Skill, workflows and agent prompts | 858 | 0 | 100% |
-| Code, including tests | 2,252 | 4,389 | 34% |
-| JSON schemas | 222 | 0 | 100% |
-| **Total** | **3,332** | **4,389** | **43%** |
+| Skill, workflows and agent prompts | 926 | 0 | 100% |
+| Code, including tests | 2,303 | 4,389 | 34% |
+| JSON schemas | 223 | 0 | 100% |
+| **Total** | **3,452** | **4,389** | **44%** |
 
 `vendor/` also holds about 58,900 lines of design data (CSV and JSON) from ui-ux-pro-max-skill. "Written here" means new text and code, written together with Claude. It does not mean every idea is new.
 
@@ -125,6 +145,16 @@ PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 
 
 스킬, 에이전트, 전체 작업 흐름은 이 프로젝트에서 Claude와 함께 새로 썼습니다. 디자인 데이터와 검색, 웹 화면 측정은 오픈소스를 가져다 썼고, 테스트 방법은 앞선 프로젝트들을 바탕으로 했습니다. 자세한 내용은 [직접 만든 것과 가져온 것](#직접-만든-것과-가져온-것)에 있습니다.
 
+### 링크만 받으셨나요?
+
+Claude Code에 아래처럼 붙여넣고, 주소만 본인 앱으로 바꾸세요.
+
+```text
+https://github.com/junefiv/product-experience-director 이 스킬로 내 앱 검수해줘: http://localhost:3000
+```
+
+바로 실행하지 않고, 어떤 모드가 있는지 설명한 뒤 무엇을 할지 먼저 물어봅니다.
+
 ### 설치
 
 ```text
@@ -148,7 +178,14 @@ PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 
 ### 사용
 
 ```text
+/pxd http://localhost:3000
+```
+
+모드를 적지 않으면 모드별 설명을 보여주고 **여러 개를 고를 수 있게** 물어본 뒤, 얼마나 꼼꼼히 볼지 확인합니다. 고르기 전에는 아무것도 실행하지 않습니다. 질문 없이 시작하려면 모드를 직접 적으세요.
+
+```text
 /pxd audit http://localhost:3000 --depth quick
+/pxd ui cx http://localhost:3000 --depth quick
 /pxd simulate android:com.example.app
 /pxd improve --depth standard
 ```
@@ -191,10 +228,10 @@ PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 
 
 | 구분 | 직접 만든 것 | 그대로 가져온 것 | 직접 만든 비율 |
 |---|---:|---:|---:|
-| 스킬·워크플로·에이전트 프롬프트 | 858 | 0 | 100% |
-| 코드(테스트 포함) | 2,252 | 4,389 | 34% |
-| JSON 스키마 | 222 | 0 | 100% |
-| **합계** | **3,332** | **4,389** | **43%** |
+| 스킬·워크플로·에이전트 프롬프트 | 926 | 0 | 100% |
+| 코드(테스트 포함) | 2,303 | 4,389 | 34% |
+| JSON 스키마 | 223 | 0 | 100% |
+| **합계** | **3,452** | **4,389** | **44%** |
 
 이와 별도로 `vendor/`에는 ui-ux-pro-max-skill의 디자인 데이터(CSV·JSON)가 약 58,900줄 있습니다. "직접 만든 것"은 Claude와 함께 새로 쓴 글과 코드를 뜻하며, 모든 아이디어가 독창적이라는 뜻은 아닙니다.
 
