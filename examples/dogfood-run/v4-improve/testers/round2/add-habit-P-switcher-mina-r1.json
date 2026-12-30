@@ -1,0 +1,99 @@
+{
+ "task_id": "add-habit",
+ "persona_id": "P-switcher-mina",
+ "run": 1,
+ "claimed_success": true,
+ "confirmation_seen": true,
+ "stop_reason": "done",
+ "steps_taken": 3,
+ "where_i_expected_it": null,
+ "overall_ease": 5,
+ "emotion_end": "pleased, with a small doubt about whether one tick a day is enough for water",
+ "would_return": true,
+ "value_understood": "Add a daily habit, pick a reminder time and tick it off each day with one tap, without needing an account.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Start page: 'Track your daily habits with one tap', example habits, 'Add your first habit', 'No account needed'",
+   "action": "Tapped 'Add your first habit'",
+   "expectation": "A form where I name the habit, hopefully without signing up first.",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Okay, habit tracker, I get it right away. No account, good, let's add one.",
+   "emotion": "interested"
+  },
+  {
+   "n": 2,
+   "screen": "'New habit' form: name field already focused, reminder time 9:00 AM, Morning / Lunchtime / Evening / No reminder, Save habit",
+   "action": "Typed 'Drink water' into the name field",
+   "expectation": "The text shows up in the box and I can save.",
+   "matched_expectation": true,
+   "hesitation": [
+    "Looked for a way to set how much water or how many glasses and saw none",
+    "Saw 'Today' and 'Progress' at the top and wasn't sure for a second what screen I was on"
+   ],
+   "confidence": 4,
+   "confusion": "There is no way to say what 'enough water' means, such as 8 glasses. It seems to be one yes/no per day.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Drink water. No glasses counter? My journal has little cups I colour in, but fine, one tick will do for now.",
+   "emotion": "slightly unsure"
+  },
+  {
+   "n": 3,
+   "screen": "'New habit' form filled in, Morning selected at 9:00 AM",
+   "action": "Tapped 'Save habit', keeping the default 9:00 AM reminder",
+   "expectation": "I land on a list for today with 'Drink water' in it.",
+   "matched_expectation": true,
+   "hesitation": [
+    "Briefly wondered whether 9:00 AM was the right reminder time, then left it"
+   ],
+   "confidence": 5,
+   "confusion": "It says 'Every day at 9:00 AM', but nothing asked me to allow notifications, so I'm not sure the reminder will actually reach me.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "There it is: 'Added Drink water', 0 of 1 done today, with a circle to tap. That was quick, though I hope it's still here tomorrow since I never made an account.",
+   "emotion": "satisfied"
+  }
+ ],
+ "actions": [
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 513,
+   "point": [
+    180,
+    513
+   ]
+  },
+  {
+   "do": "type",
+   "text": "Drink water",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 517,
+   "point": [
+    180,
+    517
+   ]
+  }
+ ],
+ "final_screenshot": "screenshots/round2-switcher-mina-final.png",
+ "verified_success": true,
+ "verification_note": "Checked in the final screenshot."
+}

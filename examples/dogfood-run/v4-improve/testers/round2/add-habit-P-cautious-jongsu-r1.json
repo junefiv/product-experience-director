@@ -1,0 +1,103 @@
+{
+ "task_id": "add-habit",
+ "persona_id": "P-cautious-jongsu",
+ "run": 1,
+ "claimed_success": true,
+ "confirmation_seen": true,
+ "stop_reason": "done",
+ "steps_taken": 3,
+ "where_i_expected_it": "A big button on the first page saying something like 'add'. It was there.",
+ "overall_ease": 5,
+ "emotion_end": "Relieved and fairly pleased, but not yet sure the phone will really remind me.",
+ "would_return": true,
+ "value_understood": "I write down what I want to do each day, pick a time to be reminded, and tick the circle when I have done it. No account, phone number or birth date was asked for.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Start page: 'Track your daily habits with one tap', an example list, 'Add your first habit', 'Log in' at the top",
+   "action": "Tapped 'Add your first habit'",
+   "expectation": "I expect it to ask me what I want to add, though it may ask me to sign up first.",
+   "matched_expectation": true,
+   "hesitation": [
+    "Looked at the example 'Stretch' and 'Call home' and wondered for a moment if those were already mine",
+    "The grey lines under the examples and 'No account needed' are thinner and harder to read than the headings"
+   ],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "It says no account needed, good. I'll press the big blue one.",
+   "emotion": "wary but willing"
+  },
+  {
+   "n": 2,
+   "screen": "'New habit' form: an empty box already selected, a time set to 9:00 AM with minus and plus, Morning / Lunchtime / Evening / No reminder, 'Save habit'",
+   "action": "Typed 'Walk' into the box",
+   "expectation": "I expect my word to appear in the box.",
+   "matched_expectation": true,
+   "hesitation": [
+    "'Habit' is not quite my word for it, but the question underneath is plain",
+    "'Today' and 'Progress' at the top: not sure whether 'Today' is a button that takes me back"
+   ],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "What do I want to do every day? Walk. That's what the doctor said.",
+   "emotion": "calm"
+  },
+  {
+   "n": 3,
+   "screen": "'New habit' form with 'Walk' typed, Morning 9:00 AM already chosen",
+   "action": "Kept 9:00 AM and tapped 'Save habit'",
+   "expectation": "I expect to see Walk on today's list with something to tick.",
+   "matched_expectation": true,
+   "hesitation": [
+    "Not sure what minus and plus change the time by (an hour or some minutes); left it alone"
+   ],
+   "confidence": 4,
+   "confusion": "Nothing told me how the reminder will reach me. Nobody asked whether it may send me messages, so I don't know if my phone will make a sound at 9, or only if this page is open. The empty circle has no words saying 'tap when done', though the first page showed a ticked one. With no account, I also don't know if Walk will still be there tomorrow.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "'Added Walk', and there it is under Today with a circle. But will it really ring at nine? I'd keep the note on the fridge until I've seen it do so.",
+   "emotion": "satisfied, still a bit sceptical"
+  }
+ ],
+ "harness_note": "The first 'look' command failed with connection refused on port 8812; one retry worked. This is a test-setup event, not something the persona saw, and it is not counted in steps. Reminder delivery was not tested.",
+ "actions": [
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 513,
+   "point": [
+    180,
+    513
+   ]
+  },
+  {
+   "do": "type",
+   "text": "Walk",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 517,
+   "point": [
+    180,
+    517
+   ]
+  }
+ ],
+ "final_screenshot": "screenshots/round2-cautious-jongsu-final.png",
+ "verified_success": true,
+ "verification_note": "Checked in the final screenshot."
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · Dailybit</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="brand">Today</span><button class="link" id="progress-btn">Progress</button></header>
+<main>
+  <section id="today">
+    <p id="count" class="sub" style="margin:0"></p><div class="meter" id="meter"><i></i></div>
+    <div id="list"></div>
+    <div id="empty" style="padding:48px 0;text-align:center"><h3>No habits yet</h3><p class="sub">Tap “Add habit” to start your list.</p></div>
+  </section>
+  <form id="form" hidden novalidate>
+    <h2>New habit</h2>
+    <label for="name">What do you want to do every day?</label><input id="name" autocomplete="off" aria-describedby="e1"><p class="error" id="e1" role="alert"></p>
+    <fieldset><legend>Remind me every day at</legend>
+      <div class="step"><button type="button" id="less" aria-label="30 minutes earlier">−</button><output id="time" aria-live="polite"></output><button type="button" id="more" aria-label="30 minutes later">+</button></div>
+      <div class="pick"><button type="button" data-t="540">Morning</button><button type="button" data-t="750">Lunchtime</button><button type="button" data-t="1260">Evening</button><button type="button" data-t="">No reminder</button></div>
+    </fieldset>
+    <p style="margin-top:28px"><button class="btn" type="submit">Save habit</button></p>
+    <button class="link" type="button" id="cancel">Cancel</button>
+  </form>
+  <section id="stats" hidden><h2>Progress</h2><p class="sub">Your streaks start today.</p><div id="rows"></div><button class="link" id="back">Back to Today</button></section>
+</main>
+<div class="bar" id="bar"><button class="btn" id="add">+ Add habit</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var $ = function (i) { return document.getElementById(i); };
+var habits = JSON.parse(sessionStorage.getItem('habits') || '[]'), timer;
+function save() { sessionStorage.setItem('habits', JSON.stringify(habits)); }
+function toast(t) { var el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(timer); timer = setTimeout(function () { el.style.display = 'none'; }, 4000); }
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+var when = 540;
+function clock(m) { var h = Math.floor(m / 60); return (h % 12 || 12) + ':' + ('0' + m % 60).slice(-2) + (h < 12 ? ' AM' : ' PM'); }
+function setTime(m) { when = m; $('time').textContent = m === null ? 'No reminder' : clock(m); document.querySelectorAll('.pick button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === (m === null ? '' : String(m))); }); }
+document.querySelectorAll('.pick button').forEach(function (b) { b.onclick = function () { setTime(b.dataset.t ? +b.dataset.t : null); }; });
+$('less').onclick = function () { setTime(when === null ? 540 : (when + 1410) % 1440); };
+$('more').onclick = function () { setTime(when === null ? 540 : (when + 30) % 1440); };
+function show(v) { $('today').hidden = v !== 'today'; $('form').hidden = v !== 'form'; $('stats').hidden = v !== 'stats'; $('bar').hidden = v !== 'today'; scrollTo(0, 0); }
+function render() {
+  var n = habits.filter(function (h) { return h.done; }).length, list = $('list'); list.innerHTML = '';
+  $('count').textContent = n + ' of ' + habits.length + ' done today'; $('count').hidden = $('meter').hidden = !habits.length;
+  $('meter').firstChild.style.width = habits.length ? 100 * n / habits.length + '%' : 0; $('empty').hidden = habits.length > 0;
+  habits.forEach(function (h) {
+    var d = document.createElement('div'); d.className = 'row' + (h.done ? ' done' : '');
+    d.innerHTML = '<span><b>' + esc(h.name) + '</b><small>Every day' + (h.time === null ? '' : ' at ' + clock(h.time)) + '</small></span>';
+    var b = document.createElement('button'); b.className = 'check'; b.setAttribute('aria-label', 'Mark ' + h.name + ' done'); b.setAttribute('aria-pressed', !!h.done); b.textContent = h.done ? '✓' : '';
+    b.onclick = function () { h.done = !h.done; save(); render(); toast(h.done ? 'Nice! Done for today' : 'Marked not done'); };
+    d.appendChild(b); list.appendChild(d);
+  });
+  $('rows').innerHTML = habits.map(function (h) { var s = h.done ? 1 : 0; return '<div class="row"><span><b>' + esc(h.name) + '</b><small>Best streak: ' + s + ' day' + (s === 1 ? '' : 's') + '</small></span><b>' + s + ' day' + (s === 1 ? '' : 's') + '</b></div>'; }).join('') || '<p>Add a habit to see your progress.</p>';
+}
+function err(id, msg) { var i = $(id); $(i.getAttribute('aria-describedby')).textContent = msg; i.setAttribute('aria-invalid', !!msg); }
+function open() { $('form').reset(); err('name', ''); setTime(540); show('form'); $('name').focus(); }
+$('add').onclick = open;
+$('cancel').onclick = $('back').onclick = function () { show('today'); };
+$('progress-btn').onclick = function () { show('stats'); };
+$('form').onsubmit = function (e) {
+  e.preventDefault(); var name = $('name').value.trim();
+  err('name', name ? '' : 'Write a habit name first.');
+  if (!name) { $('name').focus(); return; }
+  habits.push({ name: name, time: when, done: false }); save(); render(); show('today'); toast('Added “' + name + '”');
+};
+render();
+if (location.hash === '#new') { history.replaceState(null, '', 'app.html'); open(); }
+</script>
+</body></html>

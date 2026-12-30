@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in or create an account · Dailybit</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="link brand" href="index.html" style="color:inherit;padding:0">Dailybit</a></header>
+<main>
+  <h2>Keep your habits on every device</h2>
+  <p class="sub">An account is optional. We only ask for an email and a password.</p>
+  <form id="f" novalidate>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email" aria-describedby="e1"><p class="error" id="e1" role="alert"></p>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" aria-describedby="e2"><p class="error" id="e2" role="alert"></p>
+    <p style="margin-top:24px"><button class="btn" type="submit">Continue</button></p>
+  </form>
+  <a class="link" href="app.html">Continue without an account</a>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  function check(id, msg, bad) { var i = document.getElementById(id); document.getElementById(i.getAttribute('aria-describedby')).textContent = bad ? msg : ''; i.setAttribute('aria-invalid', bad); return bad ? i : null; }
+  var email = document.getElementById('email').value.trim(), pw = document.getElementById('pw').value;
+  var a = check('email', 'Enter an email like name@example.com.', !/^\S+@\S+\.\S+$/.test(email));
+  var b = check('pw', 'Enter a password.', !pw);
+  if (a || b) { (a || b).focus(); return; }
+  sessionStorage.setItem('user', email); location.href = 'app.html';
+});
+</script>
+</body></html>

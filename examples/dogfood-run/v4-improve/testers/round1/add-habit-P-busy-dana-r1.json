@@ -1,0 +1,236 @@
+{
+ "task_id": "add-habit",
+ "persona_id": "P-busy-dana",
+ "run": 1,
+ "claimed_success": false,
+ "confirmation_seen": false,
+ "stop_reason": "gave-up",
+ "steps_taken": 9,
+ "where_i_expected_it": "A 'Read 10 minutes' row on the Today list with my reminder time, straight after tapping Save habit.",
+ "overall_ease": 2,
+ "emotion_end": "frustrated",
+ "would_return": false,
+ "value_understood": "Add a daily habit, pick a reminder time and tick it off each day, with no account needed.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Start page (Dailybit)",
+   "action": "Tapped 'Add your first habit'",
+   "expectation": "A short form to type the habit",
+   "matched_expectation": false,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": "Got an empty 'Today' list and had to press a second 'Add habit' button.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Big button, easy with my thumb. But I already said add a habit, why am I looking at an empty list?",
+   "emotion": "slightly annoyed"
+  },
+  {
+   "n": 2,
+   "screen": "Today, empty",
+   "action": "Tapped '+ Add habit'",
+   "expectation": "The form to type my habit",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Two boxes and a Save button. That I can do.",
+   "emotion": "relieved"
+  },
+  {
+   "n": 3,
+   "screen": "New habit",
+   "action": "Typed 'Read 10 minutes'",
+   "expectation": "The text goes in the first box",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Done, keyboard was already there for me.",
+   "emotion": "content"
+  },
+  {
+   "n": 4,
+   "screen": "New habit",
+   "action": "Tapped the left of the 'Remind me at' box",
+   "expectation": "A time picker, or the cursor at the start of the time",
+   "matched_expectation": false,
+   "hesitation": [
+    "Three sets of dashes with no labels"
+   ],
+   "confidence": 3,
+   "confusion": "The second pair of dashes got highlighted, not the first, and no picker appeared.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "What are all these dashes? I guess I type the time.",
+   "emotion": "unsure"
+  },
+  {
+   "n": 5,
+   "screen": "New habit, time box",
+   "action": "Typed 0930p",
+   "expectation": "9:30 PM fills in",
+   "matched_expectation": false,
+   "hesitation": [],
+   "confidence": 3,
+   "confusion": "09:30 filled in but the first dashes stayed empty; the 'p' did nothing.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Half of it went in. Is that first bit morning or night?",
+   "emotion": "puzzled"
+  },
+  {
+   "n": 6,
+   "screen": "New habit, time box",
+   "action": "Tapped the first dashes",
+   "expectation": "A choice of AM or PM",
+   "matched_expectation": false,
+   "hesitation": [
+    "Small target for a thumb",
+    "No AM/PM label or options"
+   ],
+   "confidence": 2,
+   "confusion": "It only highlights '--' and shows nothing to choose.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Tiny little thing, and it just turns blue.",
+   "emotion": "annoyed"
+  },
+  {
+   "n": 7,
+   "screen": "New habit, first dashes selected",
+   "action": "Typed p",
+   "expectation": "It changes to PM",
+   "matched_expectation": false,
+   "hesitation": [
+    "Guessing what the box wants"
+   ],
+   "confidence": 2,
+   "confusion": "Nothing changed.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "I typed p. Nothing. The kid is wriggling.",
+   "emotion": "frustrated"
+  },
+  {
+   "n": 8,
+   "screen": "New habit",
+   "action": "Tapped the clock icon",
+   "expectation": "A time picker I can thumb through",
+   "matched_expectation": false,
+   "hesitation": [
+    "Icon is small"
+   ],
+   "confidence": 2,
+   "confusion": "No picker appeared.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "The clock doesn't do anything either?",
+   "emotion": "frustrated"
+  },
+  {
+   "n": 9,
+   "screen": "New habit",
+   "action": "Tapped 'Save habit'",
+   "expectation": "It saves with 9:30 and shows on today's list",
+   "matched_expectation": false,
+   "hesitation": [
+    "Not sure the time is complete"
+   ],
+   "confidence": 2,
+   "confusion": "It says 'Choose a reminder time' when I can see 09:30, and doesn't say AM/PM is what's missing.",
+   "error_seen": "Choose a reminder time.",
+   "backtrack": false,
+   "think_aloud": "I did choose a time, it's right there. I'll just use my phone alarm.",
+   "emotion": "frustrated, giving up"
+  }
+ ],
+ "harness_note": "Out of persona: the time field is a native browser input rendered with AM/PM as the first segment. The 'p' keystroke and the clock-icon picker may behave differently on a real phone, so treat the AM/PM dead end (steps 4-8) as possibly a test-harness artifact until checked on a device. The error message not naming the missing AM/PM part is visible regardless.",
+ "actions": [
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 512,
+   "point": [
+    180,
+    512
+   ]
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 680,
+   "point": [
+    180,
+    680
+   ]
+  },
+  {
+   "do": "type",
+   "text": "Read 10 minutes",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 68,
+   "y": 297,
+   "point": [
+    68,
+    297
+   ]
+  },
+  {
+   "do": "type",
+   "text": "0930p",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 44,
+   "y": 297,
+   "point": [
+    44,
+    297
+   ]
+  },
+  {
+   "do": "type",
+   "text": "p",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 311,
+   "y": 297,
+   "point": [
+    311,
+    297
+   ]
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 382,
+   "point": [
+    180,
+    382
+   ]
+  }
+ ],
+ "final_screenshot": "screenshots/round1-busy-dana-final.png",
+ "verified_success": false,
+ "verification_note": "Checked in the final screenshot."
+}

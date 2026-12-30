@@ -1,0 +1,210 @@
+{
+ "task_id": "add-habit",
+ "persona_id": "P-cautious-jongsu",
+ "run": 1,
+ "claimed_success": false,
+ "confirmation_seen": false,
+ "stop_reason": "gave-up",
+ "steps_taken": 8,
+ "where_i_expected_it": null,
+ "overall_ease": 2,
+ "emotion_end": "frustrated and doubtful; thinks the fridge note is easier",
+ "would_return": false,
+ "value_understood": "Write down a daily thing like a walk, pick a time to be reminded, and tick it off each day, without making an account.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Start page (Dailybit)",
+   "action": "Tapped 'Add your first habit'",
+   "expectation": "A place to write my walk, without being asked for my details",
+   "matched_expectation": false,
+   "hesitation": [
+    "Read 'No account needed' twice to be sure",
+    "The grey small print is faint"
+   ],
+   "confidence": 4,
+   "confusion": "It opened an empty list, not the place to write.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "No account needed, good. But I pressed 'add' and now I have to press add again.",
+   "emotion": "slightly puzzled"
+  },
+  {
+   "n": 2,
+   "screen": "Today, no habits yet",
+   "action": "Tapped '+ Add habit'",
+   "expectation": "A box to write the walk",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "It tells me which button, and it is big. Two simple questions, that I can manage.",
+   "emotion": "reassured"
+  },
+  {
+   "n": 3,
+   "screen": "New habit form",
+   "action": "Typed 'Walk'",
+   "expectation": "The word shows in the box",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Walk. There it is, nice and clear.",
+   "emotion": "content"
+  },
+  {
+   "n": 4,
+   "screen": "New habit form",
+   "action": "Tapped the 'Remind me at' box",
+   "expectation": "A clock or a list of times to pick from",
+   "matched_expectation": false,
+   "hesitation": [
+    "The box shows only dashes, '-- --:--', with no example"
+   ],
+   "confidence": 2,
+   "confusion": "Some dashes turned blue. I don't know what each pair of dashes is for.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "What are all these little lines? I suppose I type the time where it is blue.",
+   "emotion": "unsure"
+  },
+  {
+   "n": 5,
+   "screen": "New habit form, time box",
+   "action": "Typed 0900 and a for morning",
+   "expectation": "Nine o'clock in the morning appears",
+   "matched_expectation": false,
+   "hesitation": [
+    "The first pair of dashes stayed empty"
+   ],
+   "confidence": 3,
+   "confusion": "It shows 09:00, but there are still dashes in front.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Nine o'clock, that's what I wanted. I'll leave those lines, they're probably nothing.",
+   "emotion": "cautiously hopeful"
+  },
+  {
+   "n": 6,
+   "screen": "New habit form",
+   "action": "Tapped 'Save habit'",
+   "expectation": "Walk appears in today's list",
+   "matched_expectation": false,
+   "hesitation": [
+    "Read the red message twice"
+   ],
+   "confidence": 2,
+   "confusion": "It says to choose a reminder time, but I can see 09:00. It does not say that the morning/afternoon part is missing.",
+   "error_seen": "Choose a reminder time.",
+   "backtrack": false,
+   "think_aloud": "I did choose a time! It's right there, nine o'clock. What more does it want?",
+   "emotion": "annoyed"
+  },
+  {
+   "n": 7,
+   "screen": "New habit form with red error",
+   "action": "Typed 'a' into the highlighted first dashes (the one retry)",
+   "expectation": "The dashes change to AM",
+   "matched_expectation": false,
+   "hesitation": [
+    "Guessing that the blue dashes mean morning or afternoon"
+   ],
+   "confidence": 2,
+   "confusion": "Nothing changed, and nothing says what belongs there.",
+   "error_seen": "Choose a reminder time.",
+   "backtrack": false,
+   "think_aloud": "I press a and nothing happens. The red words are still there.",
+   "emotion": "frustrated"
+  },
+  {
+   "n": 8,
+   "screen": "New habit form with red error",
+   "action": "Pressed the 'a' key again, more firmly (same retry, pressed as a key), then stopped",
+   "expectation": "Something in the box changes",
+   "matched_expectation": false,
+   "hesitation": [
+    "Did not think to try the small clock picture after the typing failed"
+   ],
+   "confidence": 1,
+   "confusion": "Cannot tell how to fill the first part, so cannot save. Note for the researcher: the blank AM/PM segment ignored both ways of entering 'a' in this test tool, and it may be a test-setup artifact rather than what a real phone's time picker would do; the clock icon was not tried. The vague error over a visibly filled 09:00 was observed either way.",
+   "error_seen": "Choose a reminder time.",
+   "backtrack": false,
+   "think_aloud": "I've had enough. The note on the fridge doesn't argue with me about nine o'clock.",
+   "emotion": "gave up"
+  }
+ ],
+ "actions": [
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 512,
+   "point": [
+    180,
+    512
+   ]
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 680,
+   "point": [
+    180,
+    680
+   ]
+  },
+  {
+   "do": "type",
+   "text": "Walk",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 67,
+   "y": 297,
+   "point": [
+    67,
+    297
+   ]
+  },
+  {
+   "do": "type",
+   "text": "0900a",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 382,
+   "point": [
+    180,
+    382
+   ]
+  },
+  {
+   "do": "type",
+   "text": "a",
+   "point": null
+  },
+  {
+   "do": "key",
+   "key": "a",
+   "point": null
+  }
+ ],
+ "final_screenshot": "screenshots/round1-cautious-jongsu-final.png",
+ "verified_success": false,
+ "verification_note": "Checked in the final screenshot."
+}

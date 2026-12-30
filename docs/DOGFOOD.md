@@ -1,5 +1,7 @@
 # Dogfood: `/pxd audit` (quick) on the seeded-defect demo
 
+Later, the findings below were fixed and tested again: `examples/dogfood-run/v4-improve/`.
+
 Run: `examples/dogfood-run/20261125-0921-audit/` (copied from `.pxd/runs/` so it can be read in the repo).
 Date: 2026-11-25. Target: `examples/seeded-demo` served on `http://127.0.0.1:8765/`.
 

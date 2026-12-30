@@ -1,0 +1,278 @@
+{
+ "task_id": "add-habit",
+ "persona_id": "P-switcher-mina",
+ "run": 1,
+ "claimed_success": true,
+ "confirmation_seen": true,
+ "stop_reason": "done",
+ "steps_taken": 11,
+ "where_i_expected_it": null,
+ "overall_ease": 3,
+ "emotion_end": "relieved, slightly irritated by the time field",
+ "would_return": true,
+ "value_understood": "A daily habit list: add a habit, set a reminder time, tick it off each day. It is free to try with no account.",
+ "steps": [
+  {
+   "n": 1,
+   "screen": "Start page",
+   "action": "Tap 'Add your first habit'",
+   "expectation": "A form to type my habit",
+   "matched_expectation": false,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": "It opened an empty Today list, so I had to press an add button a second time.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Habits, one tap, no account. Good, that's exactly what I want.",
+   "emotion": "interested"
+  },
+  {
+   "n": 2,
+   "screen": "Today, empty",
+   "action": "Tap '+ Add habit'",
+   "expectation": "A new habit form",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Didn't I just say I wanted to add one? Fine, tapping again.",
+   "emotion": "mildly annoyed"
+  },
+  {
+   "n": 3,
+   "screen": "New habit",
+   "action": "Type 'Drink 8 glasses of water'",
+   "expectation": "The text appears in the first box",
+   "matched_expectation": true,
+   "hesitation": [],
+   "confidence": 5,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "Short form, nice.",
+   "emotion": "content"
+  },
+  {
+   "n": 4,
+   "screen": "New habit",
+   "action": "Tap the 'Remind me at' field",
+   "expectation": "A time picker or an editable time",
+   "matched_expectation": true,
+   "hesitation": [
+    "The field shows only dashes, with no example"
+   ],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "A lunchtime reminder would be handy.",
+   "emotion": "neutral"
+  },
+  {
+   "n": 5,
+   "screen": "New habit, hour selected",
+   "action": "Type 1230p",
+   "expectation": "12:30 PM gets filled in",
+   "matched_expectation": false,
+   "hesitation": [
+    "The first dashes before the hour stayed blank"
+   ],
+   "confidence": 4,
+   "confusion": "12:30 filled in but the part in front of it is still '--'.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "12:30 is there, but what's that empty bit?",
+   "emotion": "puzzled"
+  },
+  {
+   "n": 6,
+   "screen": "New habit, time partly filled",
+   "action": "Tap the blank part before 12:30",
+   "expectation": "It selects so I can set it",
+   "matched_expectation": true,
+   "hesitation": [
+    "No label saying it is AM/PM"
+   ],
+   "confidence": 3,
+   "confusion": "I'm guessing this is AM/PM.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "I suppose that's AM or PM.",
+   "emotion": "slightly impatient"
+  },
+  {
+   "n": 7,
+   "screen": "New habit, blank part selected",
+   "action": "Type p",
+   "expectation": "It changes to PM",
+   "matched_expectation": false,
+   "hesitation": [],
+   "confidence": 3,
+   "confusion": "Nothing happened.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "P does nothing. Come on.",
+   "emotion": "annoyed"
+  },
+  {
+   "n": 8,
+   "screen": "New habit, time partly filled",
+   "action": "Tap the clock icon",
+   "expectation": "A picker pops up",
+   "matched_expectation": false,
+   "hesitation": [],
+   "confidence": 3,
+   "confusion": "No picker appeared, only the selection went away.",
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "The clock doesn't open anything either?",
+   "emotion": "annoyed"
+  },
+  {
+   "n": 9,
+   "screen": "New habit, time partly filled",
+   "action": "Tap 'Save habit'",
+   "expectation": "It saves with 12:30",
+   "matched_expectation": false,
+   "hesitation": [],
+   "confidence": 3,
+   "confusion": "It says 'Choose a reminder time' although I can see 12:30, and it doesn't say AM/PM is what's missing.",
+   "error_seen": "Choose a reminder time.",
+   "backtrack": false,
+   "think_aloud": "I did choose one, it's right there. And I only want to track water, so why must I have a reminder?",
+   "emotion": "frustrated"
+  },
+  {
+   "n": 10,
+   "screen": "New habit with error",
+   "action": "Scroll the selected AM/PM part (down arrow)",
+   "expectation": "A value appears",
+   "matched_expectation": true,
+   "hesitation": [
+    "The value shows in Korean (오후) in an English app",
+    "The red error stays after the value is filled"
+   ],
+   "confidence": 2,
+   "confusion": "The error is still showing, so I'm not sure it's fixed.",
+   "error_seen": "Choose a reminder time.",
+   "backtrack": false,
+   "think_aloud": "OK, now it says 오후. One more go, then I'm back to my notebook.",
+   "emotion": "wary"
+  },
+  {
+   "n": 11,
+   "screen": "New habit, time complete",
+   "action": "Tap 'Save habit'",
+   "expectation": "Water shows in today's list",
+   "matched_expectation": true,
+   "hesitation": [
+    "Time shows as 12:30 in the list, without the AM/PM I had to enter",
+    "8 glasses is a single tick with no way to count glasses"
+   ],
+   "confidence": 4,
+   "confusion": null,
+   "error_seen": null,
+   "backtrack": false,
+   "think_aloud": "There it is, added, 0 of 1 today. I wish I could count each glass, though.",
+   "emotion": "relieved"
+  }
+ ],
+ "actions": [
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "look",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 513,
+   "point": [
+    180,
+    513
+   ]
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 681,
+   "point": [
+    180,
+    681
+   ]
+  },
+  {
+   "do": "type",
+   "text": "Drink 8 glasses of water",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 68,
+   "y": 298,
+   "point": [
+    68,
+    298
+   ]
+  },
+  {
+   "do": "type",
+   "text": "1230p",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 44,
+   "y": 298,
+   "point": [
+    44,
+    298
+   ]
+  },
+  {
+   "do": "type",
+   "text": "p",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 312,
+   "y": 298,
+   "point": [
+    312,
+    298
+   ]
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 382,
+   "point": [
+    180,
+    382
+   ]
+  },
+  {
+   "do": "key",
+   "key": "ArrowDown",
+   "point": null
+  },
+  {
+   "do": "tap",
+   "x": 180,
+   "y": 411,
+   "point": [
+    180,
+    411
+   ]
+  }
+ ],
+ "final_screenshot": "screenshots/round1-switcher-mina-final.png",
+ "verified_success": true,
+ "verification_note": "Checked in the final screenshot."
+}

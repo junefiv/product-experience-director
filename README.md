@@ -2,9 +2,27 @@
 
 **English** · [한국어](#한국어)
 
-![PXD demo: AI testers try a habit app and give up at the landing page and sign-up, the evidence check catches a false "Saved" message, and the report blocks the release](docs/assets/demo.gif)
+**PXD tests your app with AI users, shows what gets in their way, fixes it with your approval, and tests it again.** A free plugin for Claude Code, for web and Android apps.
 
-*Recorded results from the demo app in `examples/seeded-demo`, which has planted defects. How the run was done, including its limits: [docs/DOGFOOD.md](docs/DOGFOOD.md).*
+![Before and after: a habit app's landing page, sign-up and habit list change to clearer versions, then three new AI testers each add a habit. Before: 0 of 3. After: 3 of 3, after two rounds of fixes](docs/assets/hero.gif)
+
+*A demo app with planted defects. The testers are AI personas, not real people. How this was done, every tester log and the limits: [v4-improve](examples/dogfood-run/v4-improve/README.md).*
+
+## How it works
+
+![Look, test, find, fix, test again. If a problem remains, go round again](docs/assets/how-it-works.svg)
+
+**1. AI testers explore the app.** Each one has a persona, a goal and limited patience. This is a replay of five recorded sessions on the original demo app.
+
+![Five phones side by side: AI personas tap through the app and say what confuses them. Three stop, two finish after a search](docs/assets/testers.gif)
+
+**2. PXD turns what happened into findings.** Each finding points to a screenshot, a measurement or a tester log.
+
+![Four findings: the page never says it is a habit app; it asks for phone and birthday before you can try it; the only way to add a habit is tiny dots; it says Saved when nothing was saved](docs/assets/findings.png)
+
+**3. The fixes are made on a separate branch, after you approve. Then new testers try again.** On the demo, the first round of fixes got 1 of 3 testers through and showed a new problem with the time field. The second round got all 3 through.
+
+## What is inside
 
 PXD is a Claude Code plugin that runs a small AI product team over your web or Android app. A product strategist, a UX planner, a persona researcher, **blind synthetic users**, a CX/growth analyst, a design strategist, a product designer, a UI quality auditor, an evidence/QA analyst and an implementation agent audit the product. They design rendered A/B/C prototypes, change the code on an isolated branch, and re-test it. Every finding is tied to evidence on disk: screenshots, measurements, tester logs. Anything not checked is reported as not verified.
 
@@ -69,6 +87,8 @@ If plain `/pxd` clashes with another command, use `/pxd:pxd …`. Output goes to
 
 ### Modes
 
+![The 14 modes in four groups: check the app, users and market, improve, everything or again](docs/assets/modes.svg)
+
 | Mode | What it does | Changes code? |
 |---|---|---|
 | `discover` | Product value, jobs to be done, competitors and substitutes (cited), switching cost, Kano, hypotheses | no |
@@ -89,6 +109,8 @@ If plain `/pxd` clashes with another command, use `/pxd:pxd …`. Output goes to
 Depth: `quick` (3 personas, 1 run each), `standard` (4-5 personas, 3 runs on core tasks), `deep` (6+ personas, 3 runs on all tasks).
 
 ## What makes it trustworthy
+
+![A tester gets the screen, a persona, a goal and basic gestures. It never gets source code, earlier results, the button's location or the expected answer](docs/assets/blind-testers.svg)
 
 - **Blind Context Isolation.** The `synthetic-user` agent's `tools:` contain only screen-driving MCP tools: Playwright browser actions, and the PXD Android server's tap, swipe, screenshot and screen text. It has no Read, Grep, Bash or web access, so it cannot see your code even if asked. Each run is a fresh agent.
 - **Personas can fail.** Patience, retries, step budgets and give-up rules are mandatory, so a tester stops where a person would.
@@ -146,7 +168,25 @@ See `docs/DOGFOOD.md` for an end-to-end run on the seeded-defect demo (`examples
 
 ## 한국어
 
-*맨 위 영상은 결함을 일부러 심은 데모 앱(`examples/seeded-demo`)의 실제 검수 기록으로 만들었습니다. 진행 방식과 한계는 [docs/DOGFOOD.md](docs/DOGFOOD.md)에 있습니다.*
+**PXD는 AI 사용자에게 앱을 써 보게 하고, 어디서 막히는지 찾아 승인을 받은 뒤 고치고, 다시 검사합니다.** 웹과 안드로이드 앱에 쓸 수 있는 무료 Claude Code 플러그인입니다.
+
+*맨 위 그림은 결함을 일부러 심은 데모 앱을 실제로 고친 전후입니다. 처음 써 보는 AI 테스터 3명 중 0명이 성공하던 앱이, 두 번 고친 뒤 3명 모두 성공했습니다. 테스터는 실제 사람이 아닌 AI 페르소나입니다. 진행 방식, 전체 기록, 한계는 [v4-improve](examples/dogfood-run/v4-improve/README.md)에 있습니다.*
+
+### 어떻게 개선하나요?
+
+![살펴보기, 써 보기, 문제 찾기, 고치기, 다시 검사. 문제가 남으면 한 번 더 돕니다](docs/assets/how-it-works.ko.svg)
+
+**1. AI 테스터들이 앱을 써 봅니다.** 저마다 성격, 목표, 인내심이 다릅니다. 아래는 원래 데모 앱에서 기록한 테스트 5건을 재현한 것입니다.
+
+![휴대폰 다섯 대에서 AI 페르소나들이 동시에 앱을 써 보며 헷갈리는 점을 말합니다. 세 명은 멈추고 두 건은 헤맨 끝에 마칩니다](docs/assets/testers.gif)
+
+**2. 막힌 지점을 증거와 함께 정리합니다.** 문제마다 화면, 측정값, 테스트 기록 중 하나가 연결됩니다.
+
+![찾은 문제 네 가지: 습관 앱이라는 설명이 없음, 써 보기도 전에 전화번호와 생일을 요구함, 습관 추가 버튼이 작은 점 세 개뿐임, 저장하지 않고 저장됐다고 함](docs/assets/findings.png)
+
+**3. 승인을 받아 별도 브랜치에서 고치고, 새 테스터가 다시 써 봅니다.** 데모에서는 첫 수정 뒤 3명 중 1명만 성공했고 시간 입력칸의 새 문제가 드러났습니다. 한 번 더 고친 뒤 3명 모두 성공했습니다.
+
+### 구성
 
 PXD는 웹 앱이나 안드로이드 앱을 대상으로 작은 AI 제품팀을 돌리는 Claude Code 플러그인입니다. 서비스 기획자(전략), UX 플래너, 페르소나 리서처, **코드를 못 보는 가상 사용자**, CX·그로스 분석가, 디자인 전략가, 프로덕트 디자이너, UI 품질 검수자, 증거·QA 분석가, 구현 에이전트가 함께 일합니다. 서비스를 검수하고, 실제로 렌더링되는 A/B/C 프로토타입을 만들고, 별도 브랜치에서 코드를 고친 뒤 다시 테스트합니다. 모든 문제는 디스크에 남은 증거(스크린샷, 측정값, 테스트 기록)와 연결되고, 확인하지 못한 것은 "미검증"으로 표시됩니다.
 
@@ -200,6 +240,8 @@ https://github.com/junefiv/product-experience-director 이 스킬로 내 앱 검
 다른 명령과 이름이 겹치면 `/pxd:pxd …`로 실행합니다. 결과는 프로젝트의 `.pxd/runs/<run_id>/`에 저장됩니다.
 
 ### 모드
+
+![14가지 모드를 앱 검수, 사용자·시장, 개선, 전체·재검수로 묶은 그림](docs/assets/modes.ko.svg)
 
 | 모드 | 하는 일 | 코드 수정 |
 |---|---|---|
